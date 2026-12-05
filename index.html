@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coralya Hospitality Platform — Proposal Walkthrough</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="progress"></div>
+<div id="secname"></div>
+
+<main id="stage">
+
+<!-- ============================================================
+     1 · TITLE
+     ============================================================ -->
+<section class="slide title-slide" data-title="Title" data-section="Intro">
+  <svg class="waves" viewBox="0 0 900 600" aria-hidden="true">
+    <defs>
+      <linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#2ec4b6"/><stop offset="1" stop-color="#ff7a59"/></linearGradient>
+    </defs>
+    <g fill="none" stroke="url(#wg)" stroke-width="2">
+      <path d="M0 420 C150 360 300 480 450 420 S750 360 900 420" opacity=".9"/>
+      <path d="M0 460 C150 400 300 520 450 460 S750 400 900 460" opacity=".6"/>
+      <path d="M0 500 C150 440 300 560 450 500 S750 440 900 500" opacity=".4"/>
+      <path d="M0 380 C150 320 300 440 450 380 S750 320 900 380" opacity=".3"/>
+      <circle cx="640" cy="200" r="120" opacity=".35"/>
+      <circle cx="640" cy="200" r="80" opacity=".25"/>
+    </g>
+  </svg>
+  <div class="kicker a">Proposal walkthrough <span class="sec">· for our meeting with J. Servo</span></div>
+  <h1 class="a">Coralya<br>Hospitality Platform</h1>
+  <p class="lead a" style="margin-top:22px;font-size:26px">PMS, ERP and CRM in one owned platform, with an AI revenue engine.<br>
+    <span class="muted">Every step, every flow and every decision, one page at a time.</span></p>
+  <div class="brand-row a">
+    <span class="pill" style="color:var(--pms)">PMS · Rooms &amp; guests</span>
+    <span class="pill" style="color:var(--erp)">ERP · Money, stock, people</span>
+    <span class="pill" style="color:var(--crm)">CRM · Guests &amp; partners</span>
+    <span class="pill" style="color:var(--ai)">AI · Revenue &amp; reputation</span>
+  </div>
+  <div class="meta-grid a">
+    <div><span>Prepared for</span><b>Trust Gate Co. · Coralya Hotels, Jazan</b></div>
+    <div><span>Prepared by</span><b>J. Servo LLC</b></div>
+    <div><span>Document</span><b>JS-TGC-2026-ARCH-001 · Rev 1.0 (IFR)</b></div>
+    <div><span>Issued</span><b>22 Nov 2026</b></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     2 · AGENDA
+     ============================================================ -->
+<section class="slide" data-title="Agenda" data-section="Intro">
+  <div class="top"><div><div class="kicker a">Agenda</div><h2 class="a">What this walkthrough covers</h2></div><div class="sheet a">Click any block to jump</div></div>
+  <div class="agenda body">
+    <a href="#3" class="a"><div class="card bd-pms"><div class="lt">A</div><h3>The big picture</h3><ol><li>One platform, three systems</li><li>What they verified first</li><li>Approach, six stages, four gates</li></ol></div></a>
+    <a href="#8" class="a"><div class="card bd-ai"><div class="lt">B</div><h3>Architecture</h3><ol><li>Build, integrate or connect</li><li>Platform blueprint</li><li>Rules the system enforces</li></ol></div></a>
+    <a href="#11" class="a"><div class="card bd-ai"><div class="lt">C</div><h3>AI intelligence</h3><ol><li>Revenue engine: the daily cycle</li><li>How a price is made</li><li>Reputation: review to action</li></ol></div></a>
+    <a href="#15" class="a"><div class="card bd-crm"><div class="lt">D</div><h3>Daily operations</h3><ol><li>Front office and distribution</li><li>Housekeeping, maintenance, F&amp;B</li><li>CRM, finance, purchasing, people, BI</li></ol></div></a>
+    <a href="#25" class="a"><div class="card bd-erp"><div class="lt">E</div><h3>Compliance and tech</h3><ol><li>ZATCA, NTMP, Shomoos, PDPL</li><li>Hosting, security, service targets</li><li>What we own at handover</li></ol></div></a>
+    <a href="#28" class="a"><div class="card bd-warn"><div class="lt">F</div><h3>Delivery and our side</h3><ol><li>12-week plan, cutover night</li><li>Quality, training, governance, risks</li><li>Our checklist and questions to ask</li></ol></div></a>
+  </div>
+</section>
+
+<!-- ============================================================
+     3 · ONE PLATFORM, THREE SYSTEMS
+     ============================================================ -->
+<section class="slide" data-title="One platform, three systems" data-section="A · Big picture">
+  <div class="top"><div><div class="kicker a">A · The big picture</div><h2 class="a">One platform replaces three separate systems</h2></div><div class="sheet a">Sheets 01 · 04</div></div>
+  <div class="body">
+    <div class="ai-bar a"><b class="c-ai" style="font-size:15px;letter-spacing:.12em">INTELLIGENCE LAYER</b>
+      <span class="pill">Revenue engine</span><span class="pill">Reputation intelligence</span><span class="pill">Management BI &amp; portfolio</span></div>
+    <div class="trio">
+      <div class="sys bd-pms a" style="--acc:var(--pms)"><div class="hd"><b>PMS</b><span>Rooms, guests, service</span></div>
+        <div class="mod"><b>Front office</b><span>Reservations, room rack, check-in, folios</span></div>
+        <div class="mod"><b>Distribution &amp; booking engine</b><span>OTAs, rate plans, allotments, direct sales</span></div>
+        <div class="mod"><b>Housekeeping &amp; maintenance</b><span>Room status, inspections, work orders</span></div>
+        <div class="mod"><b>Food &amp; beverage</b><span>POS, kitchen display, charge to room</span></div></div>
+      <div class="sys a" style="--acc:var(--crm)"><div class="hd"><b>CRM</b><span>Guests and partners</span></div>
+        <div class="mod"><b>Guest profile &amp; history</b><span>Stays, spend, preferences, consent</span></div>
+        <div class="mod"><b>Guest journey &amp; messaging</b><span>Pre-arrival to review, WhatsApp and email</span></div>
+        <div class="mod"><b>Companies &amp; tour operators</b><span>Accounts, contacts, contracts</span></div>
+        <div class="mod"><b>Sales pipeline &amp; partner portal</b><span>Leads, quotes, allotment bookings</span></div></div>
+      <div class="sys a" style="--acc:var(--erp)"><div class="hd"><b>ERP</b><span>Money, stock, people</span></div>
+        <div class="mod"><b>Finance &amp; e-invoicing</b><span>Night audit, ZATCA, ledgers, payables</span></div>
+        <div class="mod"><b>Purchasing &amp; stores</b><span>Suppliers, orders, stock, recipes</span></div>
+        <div class="mod"><b>People</b><span>Roster, attendance, payroll preparation</span></div>
+        <div class="mod"><b>Assets</b><span>Register, warranties, preventive schedules</span></div></div>
+    </div>
+    <div>
+      <h4 class="a" style="margin-bottom:8px">The shared spine · one database</h4>
+      <div class="spine">
+        <div class="a">One guest &amp; partner record</div><div class="a">One ledger</div><div class="a">One inventory of rooms &amp; stock</div><div class="a">One sign-in &amp; audit trail</div><div class="a">Arabic &amp; English</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     4 · WHAT THE BLEND MAKES POSSIBLE
+     ============================================================ -->
+<section class="slide" data-title="Why one platform matters" data-section="A · Big picture">
+  <div class="top"><div><div class="kicker a">A · The big picture</div><h2 class="a">Why one platform matters: six everyday moments</h2></div><div class="sheet a">Sheet 04</div></div>
+  <div class="body">
+    <div class="cmp a">
+      <div class="h">Moment</div><div class="h" style="color:var(--bad)">Today · three separate systems</div><div class="h" style="color:var(--pms)">Tomorrow · one platform</div>
+      <div class="m">A company contracts 20 rooms a month</div><div class="old">Sales records the deal. Reservations re-key the block. Finance re-keys the credit terms.</div><div class="new">Signing the contract creates the rate plan, the allotment and the ledger account in one step.</div>
+      <div class="m">A review complains about the AC</div><div class="old">Someone reads it, phones maintenance, and the pattern is lost.</div><div class="new">A ticket is proposed against that room's unit. Asset history shows the repeat fault and its cost.</div>
+      <div class="m">A guest dines and uses the minibar</div><div class="old">POS totals re-entered at night. Stock counted at month end.</div><div class="new">Each sale posts to the folio, reduces stock and reaches the ledger at night audit.</div>
+      <div class="m">A returning guest arrives</div><div class="old">The desk sees a name. History sits in another tool, if anywhere.</div><div class="new">Past stays, preferences and any open issue appear at check-in.</div>
+      <div class="m">Month end</div><div class="old">Three exports reconciled in a spreadsheet.</div><div class="new">Departmental results from one ledger. Every figure opens the line behind it.</div>
+      <div class="m">"What does this tour operator really earn us?"</div><div class="old">Nobody can say without a week of work.</div><div class="new">Revenue net of commission, F&amp;B spend, unused allotment and payment record on one screen.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     5 · WHAT THEY VERIFIED FIRST
+     ============================================================ -->
+<section class="slide" data-title="What they verified first" data-section="A · Big picture">
+  <div class="top"><div><div class="kicker a">A · The big picture</div><h2 class="a">Reality check: assumptions they tested before designing</h2></div><div class="sheet a">Sheet 02</div></div>
+  <div class="body">
+    <div class="ver a">
+      <div class="h">Working assumption</div><div class="h">What public sources show</div><div class="h" style="color:var(--pms)">Consequence for the design</div>
+      <div class="as">Coralya outscores its neighbours on OTAs</div><div class="so">Booking.com: Coralya <b>8.2</b> (175 reviews). Liwan Inn 9.2, Vandal 8.7, Grand Plaza 8.5, Veloran 8.1.</div><div class="cq">No reputation premium assumed. Reviews work first on <b>raising the score</b>.</div>
+      <div class="as">Platform links directly to Booking, Agoda, Expedia</div><div class="so">Each runs its own partner programme with certification; Expedia admits at its discretion.</div><div class="cq">Distribution through a <b>certified channel manager API</b>.</div>
+      <div class="as">A custom system needs ZATCA vendor approval</div><div class="so">It does not. Any compliant system is accepted. Onboarding is self-service.</div><div class="cq">Platform integrates with <b>Fatoora directly</b>.</div>
+      <div class="as">NTMP and Shomoos are simple connectors</div><div class="so">Both are licence conditions. How an in-house system registers is not published.</div><div class="cq">Requests opened in <b>week 1</b>. Front office does not switch until both are proven.</div>
+      <div class="as">Revenue software adds 7–15% RevPAR in 90 days</div><div class="so">No independent study supports a promised figure. Numbers are vendors' own.</div><div class="cq">Targets set from <b>Coralya's own baseline</b>, measured in the open.</div>
+      <div class="as">Competitor rates and reviews can be collected freely</div><div class="so">Booking.com terms forbid automated price collection. Legal case on the main data provider still open.</div><div class="cq">Market data through a <b>replaceable adapter</b>. Competitor review text not stored.</div>
+    </div>
+    <div class="bigs">
+      <div class="big a" style="--acc:var(--crm)"><b style="font-size:44px">32 → 323</b><span>Licensed accommodation facilities in Jazan, 2020 to Q1 2026</span></div>
+      <div class="big a" style="--acc:var(--pms)"><b style="font-size:44px">4M+</b><span>Overnight visitors to the region in 2025, up 47%</span></div>
+      <div class="big a" style="--acc:var(--erp)"><b style="font-size:44px">25 Dec – 15 Feb</b><span>Jazan Festival: the peak season that drives "day types"</span></div>
+      <div class="big a" style="--acc:var(--ai)"><b style="font-size:44px">To confirm</b><span>Current PMS (Kwentra?), key count, room types: settled in Stage 0</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     6 · APPROACH — 4 PRINCIPLES
+     ============================================================ -->
+<section class="slide" data-title="Approach: four principles" data-section="A · Big picture">
+  <div class="top"><div><div class="kicker a">A · The big picture</div><h2 class="a">"Code computes the numbers. AI reads the language.<br>A manager decides."</h2></div><div class="sheet a">Sheet 03</div></div>
+  <div class="body">
+    <div class="g4">
+      <div class="card bd-pms a"><div class="ico">1</div><h3>Own the core, connect the gated edges</h3><p>Rooms, guests, money, operations and pricing logic are <b>built and owned</b>. OTA links, card payments, invoice clearance and ministry reporting go through certified or registered routes.</p></div>
+      <div class="card bd-ai a"><div class="ico">2</div><h3>Numbers from code, language from AI</h3><p>Every rate comes from a <b>deterministic engine</b> with floors, ceilings and step limits. The language model reads reviews and writes explanations. <b>It never produces a price.</b></p></div>
+      <div class="card bd-crm a"><div class="ico">3</div><h3>Value before replacement</h3><p>The revenue engine earns its place on the <b>current PMS first</b>. Nothing in daily operations is replaced until its successor has passed acceptance.</p></div>
+      <div class="card bd-warn a"><div class="ico">4</div><h3>Gates, not momentum</h3><p>Four reviews against criteria agreed in advance. <b>Trust Gate decides at each one</b> whether the programme goes on.</p></div>
+    </div>
+    <div class="callout a"><span class="tag">Why revenue first</span><p>It needs no change at the reception desk, it builds the data history the platform will rely on, and it lets us judge their work <b>on results</b> before the front office changes hands.</p></div>
+    <div class="g4 a">
+      <div class="big" style="--acc:var(--pms)"><b>3 in 1</b><span>PMS, ERP and CRM on one database</span></div>
+      <div class="big" style="--acc:var(--warn)"><b>4</b><span>Review gates: we decide whether to continue</span></div>
+      <div class="big" style="--acc:var(--ai)"><b>4 wks</b><span>To the first manager-approved daily rate sheet</span></div>
+      <div class="big" style="--acc:var(--crm)"><b>12 wks</b><span>From kickoff to full handover</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     7 · SIX STAGES + FOUR GATES
+     ============================================================ -->
+<section class="slide" data-title="Six stages, four gates" data-section="A · Big picture">
+  <div class="top"><div><div class="kicker a">A · The big picture</div><h2 class="a">Six overlapping stages, four decision gates</h2></div><div class="sheet a">Sheets 03 · 21</div></div>
+  <div class="body">
+    <div class="stages">
+      <div class="stg a" style="--acc:var(--muted)"><div class="w">STAGE 0 · W1</div><h3>Discover</h3><p>Site survey, data baseline, confirmed scope and routes.</p></div>
+      <div class="stg a" style="--acc:var(--ai)"><div class="w">STAGE 1 · W1–5</div><h3>Revenue &amp; reputation</h3><p>Engine on the current PMS: shadow, then assisted.</p></div>
+      <div class="stg a" style="--acc:var(--pms)"><div class="w">STAGE 2 · W2–6</div><h3>PMS core</h3><p>Front office, folios, housekeeping &amp; maintenance apps.</p></div>
+      <div class="stg a" style="--acc:var(--erp)"><div class="w">STAGE 3 · W3–8</div><h3>Distribution, accounts, compliance</h3><p>Channel manager, night audit, e-invoicing, ministry links.</p></div>
+      <div class="stg a" style="--acc:var(--crm)"><div class="w">STAGE 4 · W5–10</div><h3>Cutover, CRM, F&amp;B</h3><p>Front office switches. Guest &amp; partner CRM. POS.</p></div>
+      <div class="stg a" style="--acc:var(--ok)"><div class="w">STAGE 5 · W5–12</div><h3>ERP &amp; handover</h3><p>Ledger, purchasing, stores, people, management BI.</p></div>
+    </div>
+    <div class="gates">
+      <div class="gate a"><div class="gn"><i><span>0</span></i><b>Week 1</b></div><h3>Scope confirmed</h3>
+        <ul class="list" style="--acc:var(--warn)"><li>Property, channel &amp; hardware facts confirmed</li><li>Baseline loaded, targets agreed</li><li>Route chosen per component</li><li>Ministry &amp; channel-manager requests opened</li></ul>
+        <div class="dec">We set: rate floors, ceilings, competitive set, targets</div></div>
+      <div class="gate a"><div class="gn"><i><span>1</span></i><b>Week 5</b></div><h3>Revenue review</h3>
+        <ul class="list" style="--acc:var(--warn)"><li>Shadow &amp; assisted results vs baseline</li><li>Review-reading accuracy vs labelled sample</li><li>Interface prototypes accepted by each dept</li></ul>
+        <div class="dec">We decide: continue build? allow a narrow automatic pricing band?</div></div>
+      <div class="gate a"><div class="gn"><i><span>2</span></i><b>Week 8</b></div><h3>Cutover readiness</h3>
+        <ul class="list" style="--acc:var(--warn)"><li>Front-office acceptance scripts passed</li><li>Channel manager certified on staging</li><li>Every invoice type passes ZATCA simulation</li><li>NTMP &amp; Shomoos proven; rehearsal reconciled</li></ul>
+        <div class="dec">We decide: go / no-go for front-office cutover and its date</div></div>
+      <div class="gate a"><div class="gn"><i><span>3</span></i><b>Week 12</b></div><h3>Final acceptance</h3>
+        <ul class="list" style="--acc:var(--warn)"><li>Every module live and in daily use</li><li>Ledger &amp; payroll matched (replayed + live)</li><li>Training complete, guides delivered</li><li>Code, infra &amp; runbooks handed over</li></ul>
+        <div class="dec">We decide: final acceptance</div></div>
+    </div>
+    <div class="callout ok a"><span class="tag">If we stop at a gate</span><p>Each stage ends with something complete. After Gate 1 we keep a working revenue engine on our current PMS. After Gate 2 the platform core is accepted and documented.</p></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     8 · BUILD / INTEGRATE / CONNECT
+     ============================================================ -->
+<section class="slide" data-title="Build, integrate or connect" data-section="B · Architecture">
+  <div class="top"><div><div class="kicker a">B · Architecture</div><h2 class="a">Every component takes one of three routes</h2></div><div class="sheet a">Sheet 05</div></div>
+  <div class="routes body">
+    <div class="route a" style="--acc:var(--build)">
+      <div class="rh"><b>BUILD</b><span>Owned code and data. Trust Gate owns it.</span></div>
+      <div class="it"><b>PMS core &amp; staff apps</b><span>Reservations, rooms, desk, folios, night audit. Housekeeping, maintenance and POS apps that work offline.</span></div>
+      <div class="it"><b>CRM</b><span>Guests, companies, pipeline, partner portal on the same records.</span></div>
+      <div class="it"><b>ERP</b><span>Ledgers, payables, purchasing, stores, people. Switched on last.</span></div>
+      <div class="it"><b>Revenue engine &amp; reputation</b><span>Owned pricing logic, review pipeline, approval workflow.</span></div>
+      <div class="it"><b>Direct booking engine · e-invoicing</b><span>On our domain. Platform issues &amp; signs ZATCA invoices itself.</span></div>
+    </div>
+    <div class="route a" style="--acc:var(--integrate)">
+      <div class="rh"><b>INTEGRATE</b><span>Third-party service behind our own interface: replaceable.</span></div>
+      <div class="it"><b>OTA distribution</b><span>Certified channel manager API → Booking.com, Agoda, Expedia, Trip.com, Google. (Almosafer &amp; Gathern stay on extranet.)</span></div>
+      <div class="it"><b>Card payments</b><span>Licensed gateway, hosted card fields. No card number stored in the platform.</span></div>
+      <div class="it"><b>Competitor rates · reviews</b><span>Swappable market-data adapter. Own reviews via official channels.</span></div>
+      <div class="it"><b>Locks, ID scanners, printers, terminals</b><span>Via a small bridge service on the hotel network.</span></div>
+      <div class="it"><b>AI language model</b><span>Behind a model gateway. Receives public review text only.</span></div>
+    </div>
+    <div class="route a" style="--acc:var(--connect)">
+      <div class="rh"><b>CONNECT</b><span>A regulator or partner must onboard or approve us.</span></div>
+      <div class="it"><b>ZATCA Phase 2 (Fatoora)</b><span>Self-service onboarding. Each POS device is its own e-invoicing unit.</span></div>
+      <div class="it"><b>NTMP · Ministry of Tourism</b><span>Direct link if they register an in-house system, else via a registered provider.</span></div>
+      <div class="it"><b>Shomoos · Ministry of Interior</b><span>Electronic link where granted; portal entry as fallback.</span></div>
+      <div class="it"><b>Mudad, GOSI, Qiwa</b><span>Platform prepares payroll &amp; wage file; they remain systems of record.</span></div>
+      <div class="callout warn" style="margin-top:auto;padding:12px 14px"><span class="tag">Note</span><p style="font-size:14px">The CONNECT items are decided by third parties. They set the earliest cutover date.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     9 · PLATFORM BLUEPRINT
+     ============================================================ -->
+<section class="slide" data-title="Platform blueprint" data-section="B · Architecture">
+  <div class="top"><div><div class="kicker a">B · Architecture</div><h2 class="a">Platform blueprint: one codebase, one database</h2></div><div class="sheet a">Sheets 06 · 07</div></div>
+  <div class="body">
+    <p class="a" style="margin-top:-8px">A <b>modular monolith</b>: simpler to run and audit than many services, with firm module boundaries so any module can split out later if scale calls for it.</p>
+    <div class="layers">
+      <div class="layer a"><div class="lb" style="--acc:var(--crm)"><b>People &amp; screens</b><span>One design system, AR &amp; EN</span></div>
+        <div class="chips"><span class="chip">Front desk &amp; reservations</span><span class="chip">Revenue desk</span><span class="chip">Finance &amp; purchasing</span><span class="chip">Sales &amp; CRM</span><span class="chip">Staff app</span><span class="chip">Management dashboards</span><span class="chip">Housekeeping app</span><span class="chip">Maintenance app</span><span class="chip">POS &amp; kitchen display</span><span class="chip">Partner portal</span><span class="chip">Guest booking engine</span><span class="chip">Pre-arrival &amp; QR ordering</span></div></div>
+      <div class="layer a"><div class="lb" style="--acc:var(--pms)"><b>Platform core</b><span>Modules, one API</span></div>
+        <div class="chips"><span class="chip">Property &amp; inventory</span><span class="chip">Rates &amp; availability</span><span class="chip">Reservations</span><span class="chip">Front desk</span><span class="chip">Guests &amp; partners</span><span class="chip">Folio &amp; billing</span><span class="chip">Night audit</span><span class="chip">Ledger</span><span class="chip">Purchasing &amp; stock</span><span class="chip">Housekeeping</span><span class="chip">Maintenance &amp; assets</span><span class="chip">Point of sale</span><span class="chip">People</span><span class="chip k" style="--acc:var(--ai)">Revenue engine</span><span class="chip k" style="--acc:var(--ai)">Reputation</span><span class="chip">Reporting</span></div></div>
+      <div class="layer a"><div class="lb" style="--acc:var(--ai)"><b>Shared services</b><span>Used by every module</span></div>
+        <div class="chips"><span class="chip">Identity, roles, 2-factor sign-in</span><span class="chip">Audit log</span><span class="chip">Event outbox</span><span class="chip">Notifications</span><span class="chip">Documents</span><span class="chip">Search</span><span class="chip">Scheduler</span><span class="chip">Translations &amp; calendars</span></div></div>
+      <div class="layer a"><div class="lb" style="--acc:var(--erp)"><b>Integration hub</b><span>Adapters with retry &amp; logs</span></div>
+        <div class="chips"><span class="chip">Channel manager</span><span class="chip">Fatoora (ZATCA)</span><span class="chip">NTMP</span><span class="chip">Shomoos</span><span class="chip">Payment gateway</span><span class="chip">WhatsApp &amp; email</span><span class="chip">Locks, scanners, printers</span><span class="chip">Market rates</span><span class="chip">Review sources</span><span class="chip">AI model gateway</span><span class="chip">Wage file</span></div></div>
+      <div class="layer a"><div class="lb" style="--acc:var(--ok)"><b>Data &amp; runtime</b><span>Hosted in the Kingdom</span></div>
+        <div class="chips"><span class="chip">PostgreSQL + point-in-time recovery</span><span class="chip">Object storage: invoices, documents</span><span class="chip">Redis: queues, live updates</span><span class="chip">Docker containers</span><span class="chip">Monitoring &amp; backups</span></div></div>
+    </div>
+    <div class="g3 a">
+      <div class="card flat"><h4>Tech stack</h4><p>Python (FastAPI), PostgreSQL, Redis-compatible queue, React (Next.js), installable web apps, Docker. <b>No per-room or per-user licence fee.</b></p></div>
+      <div class="card flat"><h4>Scale path</h4><p>1 server (4 cores, 16 GB) → read replica → 2nd property as configuration → partitioning → more containers → split a module out.</p></div>
+      <div class="card flat"><h4>Engineering</h4><p>Test-first for money, review on every change, OWASP ASVS checklist, feature flags per property/role, quarterly restore tests.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     10 · RULES ENFORCED
+     ============================================================ -->
+<section class="slide" data-title="Rules the platform enforces" data-section="B · Architecture">
+  <div class="top"><div><div class="kicker a">B · Architecture</div><h2 class="a">Seven rules the system enforces by design</h2></div><div class="sheet a">Sheets 06 · 19</div></div>
+  <div class="body">
+    <div class="rules">
+      <div class="rule a"><div class="ico" style="--acc:var(--pms)">1</div><div class="q">A room is never sold twice</div><p>A database constraint on room + stay dates. Availability changes in the same transaction as the booking. 50 simultaneous attempts on the last room = 1 booking.</p></div>
+      <div class="rule a"><div class="ico" style="--acc:var(--erp)">2</div><div class="q">Money is never edited</div><p>Amounts in whole halalas. Folio &amp; ledger lines are append-only; a correction is a reversing entry. Night audit locks each business date.</p></div>
+      <div class="rule a"><div class="ico" style="--acc:var(--crm)">3</div><div class="q">Every message delivered once</div><p>Written with the business change in one transaction, then sent with retries and an idempotency key. Failures show on an operations screen.</p></div>
+      <div class="rule a"><div class="ico" style="--acc:var(--ai)">4</div><div class="q">Every rate has an author</div><p>Recommendation, approver, time and reason are stored together, for every rate and every override.</p></div>
+      <div class="rule a"><div class="ico" style="--acc:var(--warn)">5</div><div class="q">The hotel works offline</div><p>Floor and POS apps queue their actions. The desk receives a scheduled contingency pack: in-house list, arrivals, departures, balances.</p></div>
+      <div class="rule a"><div class="ico" style="--acc:var(--ok)">6</div><div class="q">One property today, many tomorrow</div><p>Every record carries its organisation and property, enforced by the database (row-level security). Group views sit on top.</p></div>
+      <div class="rule a"><div class="ico" style="--acc:var(--pms)">7</div><div class="q">Arabic &amp; English are equals</div><p>True right-to-left screens, bilingual documents, Hijri and Gregorian dates, Riyadh time.</p></div>
+      <div class="rule a" style="background:rgba(165,148,255,.07);border-color:rgba(165,148,255,.4)"><div class="ico" style="--acc:var(--ai)">+</div><div class="q">Five tests before go-live</div><p><b>Credibility</b> (correct, secure, compliant) · <b>Usability</b> · <b>Visibility</b> · <b>Sellability</b> (return defined &amp; measured) · <b>Scalability</b>.</p></div>
+    </div>
+    <div class="callout ok a"><span class="tag">Experience</span><p><b>One workspace per job</b>, keyboard-first desk with one search box · screens within 2.5 s, response within 200 ms · <b>undo instead of "are you sure"</b>, drafts save themselves · floor apps one-handed, offline, installed from a link · WCAG 2.2 AA.</p></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     11 · REVENUE ENGINE — DAILY CYCLE
+     ============================================================ -->
+<section class="slide" data-title="Revenue engine: the daily cycle" data-section="C · AI intelligence">
+  <div class="top"><div><div class="kicker a">C · AI intelligence</div><h2 class="a">Revenue engine: every morning, a rate sheet for 90 days</h2></div><div class="sheet a">Sheet 09</div></div>
+  <div class="body">
+    <div class="clock-flow">
+      <div class="st a"><div class="tm">06:00</div><h3>Collect</h3><p>Rooms on the books &amp; pickup from the PMS, competitor rates, events calendar, review scores.</p></div>
+      <div class="st a"><div class="tm">ASSESS</div><h3>Read demand</h3><p>Each date's booking pace against its expected curve, plus the market's price movement.</p></div>
+      <div class="st a"><div class="tm">PRICE</div><h3>Apply the rules</h3><p>Deterministic steps inside the owner's limits, rounded, checked for parity.</p></div>
+      <div class="st human a"><div class="tm">08:00</div><h3>Manager decides</h3><p>Morning rate sheet on web &amp; WhatsApp: <b>approve, edit or reject</b> each line.</p></div>
+      <div class="st a"><div class="tm">PUBLISH &amp; LEARN</div><h3>Record the outcome</h3><p>Rates go out. What sold, at what price, is stored against the proposal.</p></div>
+    </div>
+    <div class="ratesheet a" id="ratesheet">
+      <div class="rs-h"><b>Morning rate sheet · Standard room</b><span class="muted">Sun 10 Jan 2027 · 08:00 · sample figures in SAR · <span class="c-warn" id="rs-count">4 need a decision</span></span></div>
+      <table>
+        <thead><tr><th>Stay date</th><th>Day type</th><th>On books</th><th>Pace</th><th>Market median</th><th>Now</th><th>Proposed</th><th>Why</th><th>Decision</th></tr></thead>
+        <tbody>
+          <tr><td>Thu 14 Jan</td><td>Peak weekend</td><td>78%</td><td class="up">1.28</td><td>255</td><td>240</td><td class="up">255 · +15</td><td>Ahead of pace, priced under the market</td><td><span class="btn ap">Approve</span><span class="btn ed">Edit</span></td></tr>
+          <tr><td>Fri 15 Jan</td><td>Peak weekend</td><td>84%</td><td class="up">1.35</td><td>270</td><td>250</td><td class="up">270 · min 2 nights</td><td>Six rooms picked up in three days</td><td><span class="btn ap">Approve</span><span class="btn ed">Edit</span></td></tr>
+          <tr><td>Tue 19 Jan</td><td>Weekday</td><td>31%</td><td class="dn">0.71</td><td>200</td><td>210</td><td class="dn">195 · −15</td><td>Behind pace for five days, above the market</td><td><span class="btn ap">Approve</span><span class="btn ed">Edit</span></td></tr>
+          <tr><td>Wed 27 Jan</td><td>Group block</td><td>44%</td><td>0.98</td><td>215</td><td>215</td><td class="c-warn">Release 8 rooms</td><td>Block not picked up by its release day</td><td><span class="btn ap">Approve</span><span class="btn ed">Review</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="g2 a">
+      <div class="callout"><span class="tag">Try it</span><p>Click <b>Approve</b> on the sheet above. Nothing is published without a person until we authorise a narrow automatic band at Gate 1.</p></div>
+      <div class="callout warn"><span class="tag">Blind spots</span><p>The engine cannot see competitors' occupancy (only public prices) or guests who looked but didn't book. It starts with simple pickup forecasting.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     12 · HOW A PRICE IS MADE (interactive)
+     ============================================================ -->
+<section class="slide" data-title="How a price is made" data-section="C · AI intelligence">
+  <div class="top"><div><div class="kicker a">C · AI intelligence</div><h2 class="a">How one price is made: a worked example</h2></div><div class="sheet a">Sheet 09 · illustrative values</div></div>
+  <div class="pb body" id="pricebuilder">
+    <div class="pb-steps a">
+      <div class="pb-step" data-step="0"><div class="n">1</div><b>Reference price</b><div class="d">A peak-season Thursday, 21 days out. Rate ladder step <b>6 of 12 = 240 SAR</b>. The engine moves along an owner-agreed ladder; it never invents prices.</div></div>
+      <div class="pb-step" data-step="1"><div class="n">2</div><b>Demand position</b><div class="d">39 rooms on the books vs 30.5 expected → <b>pace 1.28</b>. Well above 1 → <b>one step up</b>.</div></div>
+      <div class="pb-step" data-step="2"><div class="n">3</div><b>Market position</b><div class="d">Competitive-set median 255. Coralya at <b>0.94</b> of it, below the owner's 0.95–1.05 band → <b>supports the step</b>.</div></div>
+      <div class="pb-step" data-step="3"><div class="n">4</div><b>Reputation position</b><div class="d">Own score 8.2 vs set average 8.6 → <b>no positive adjustment</b>. (Starts at zero; size set at Gate 1 from evidence.)</div></div>
+      <div class="pb-step" data-step="4"><div class="n">5</div><b>Guardrails</b><div class="d">Floor 180, ceiling 420, change +6.3% vs 10% daily limit, rounded to 5 SAR, same price on every channel → <b>passed</b>.</div></div>
+      <div class="pb-step" data-step="5"><div class="n">6</div><b>Restrictions &amp; channels</b><div class="d">High-pressure date → <b>minimum stay 2 nights</b>. Unpicked B2B blocks flagged for release.</div></div>
+    </div>
+    <div class="pb-out a">
+      <div class="small" style="letter-spacing:.12em;text-transform:uppercase">Proposal · Standard · Thu 14 Jan 2027</div>
+      <div class="pb-price" id="pb-price">240<small>SAR</small></div>
+      <div class="pb-note" id="pb-note">Press <b>Next step</b> (or click a step) to build the price.</div>
+      <div class="ladder" id="pb-ladder"></div>
+      <div class="gauges">
+        <div class="gauge"><span>Pace</span><b id="g-pace">–</b></div>
+        <div class="gauge"><span>Price index</span><b id="g-idx">–</b></div>
+        <div class="gauge"><span>Status</span><b id="g-st" style="font-size:17px">Draft</b></div>
+      </div>
+      <div class="btn-row"><button class="btn2 pri" id="pb-next">Next step →</button><button class="btn2" id="pb-reset">Reset</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     13 · THREE MODES + HOW RESULTS ARE JUDGED
+     ============================================================ -->
+<section class="slide" data-title="Three modes &amp; measuring results" data-section="C · AI intelligence">
+  <div class="top"><div><div class="kicker a">C · AI intelligence</div><h2 class="a">Three modes of trust, entered one at a time</h2></div><div class="sheet a">Sheet 09</div></div>
+  <div class="body">
+    <div class="modes">
+      <div class="mode a" style="--acc:var(--muted)"><div class="when">WEEKS 2–3</div><h3>Shadow</h3>
+        <div class="meter"><i style="--w:8%"></i></div><div class="meter-lbl"><span>Engine autonomy</span><span>None</span></div>
+        <p style="margin-top:12px">The engine proposes and <b>nothing changes</b>. Proposals are compared with what the hotel charged and with a replay of last year.</p></div>
+      <div class="mode a" style="--acc:var(--ai)"><div class="when">FROM WEEK 4</div><h3>Assisted</h3>
+        <div class="meter"><i style="--w:45%"></i></div><div class="meter-lbl"><span>Engine autonomy</span><span>Proposes, human approves</span></div>
+        <p style="margin-top:12px">The manager approves the morning sheet and staff enter rates. Once the channel manager is connected, <b>approval publishes them</b>.</p></div>
+      <div class="mode a" style="--acc:var(--crm)"><div class="when">AFTER GATE 1 · ONLY IF WE AUTHORISE</div><h3>Supervised automatic</h3>
+        <div class="meter"><i style="--w:75%"></i></div><div class="meter-lbl"><span>Engine autonomy</span><span>Narrow band only</span></div>
+        <p style="margin-top:12px">Changes inside a narrow band publish themselves and are reported. Anything larger waits for a person. <b>The band can be withdrawn any time.</b></p></div>
+    </div>
+    <h4 class="a" style="margin:6px 0 -6px">How results are judged</h4>
+    <div class="g3">
+      <div class="card bd-pms a"><h3>Baseline</h3><p>12–24 months of history loaded in Stage 0: occupancy, ADR, RevPAR, revenue net of commission, channel mix.</p></div>
+      <div class="card bd-erp a"><h3>Fair comparison</h3><p>Same weeks year on year, adjusted for how the market's own prices moved. Alternating weeks with and without the engine, if we agree.</p></div>
+      <div class="card bd-crm a"><h3>Override log</h3><p>When the manager changes a proposal, both prices are kept and outcomes compared. Reported monthly with method and data open to us.</p></div>
+    </div>
+    <div class="callout bad a"><span class="tag">No promise</span><p>They do <b>not</b> promise a fixed % revenue uplift. The engine's recommendations, the manager's decisions and the results are recorded side by side, and we see the same numbers they do.</p></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     14 · REPUTATION INTELLIGENCE
+     ============================================================ -->
+<section class="slide" data-title="Reputation intelligence" data-section="C · AI intelligence">
+  <div class="top"><div><div class="kicker a">C · AI intelligence</div><h2 class="a">Reputation: every review becomes an action</h2></div><div class="sheet a">Sheet 10</div></div>
+  <div class="body">
+    <div class="flow a">
+      <div class="st" style="--acc:var(--crm)"><div class="t">Sources</div><h3>Review arrives</h3><p>Booking.com, Google, Agoda (own property only). Competitors: published score only.</p></div><div class="ar"></div>
+      <div class="st" style="--acc:var(--ai)"><div class="t">AI reads</div><h3>Language &amp; dialect</h3><p>Arabic or English. Names masked before sending.</p></div><div class="ar"></div>
+      <div class="st" style="--acc:var(--ai)"><div class="t">AI tags</div><h3>Areas &amp; sentiment</h3><p>Cleanliness, AC, staff, location, value, food, noise, Wi-Fi, room named.</p></div><div class="ar"></div>
+      <div class="st" style="--acc:var(--pms)"><div class="t">Code scores</div><h3>Area scores</h3><p>Recent weighs more; thin areas pulled to average. Traceable to reviews.</p></div><div class="ar"></div>
+      <div class="st" style="--acc:var(--erp)"><div class="t">Proposes</div><h3>Task + draft reply</h3><p>A person confirms every task and sends every reply.</p></div>
+    </div>
+    <div class="row" style="gap:26px">
+      <div class="grow a">
+        <h4>From a signal to an action</h4>
+        <div class="signal-map">
+          <div class="sig"><div class="s">Same fault in one room, twice in 30 days</div><div class="ar2"></div><div class="p">Maintenance ticket against the room &amp; asset, guest words attached</div><div class="w">Maintenance supervisor</div></div>
+          <div class="sig"><div class="s">A cleanliness complaint</div><div class="ar2"></div><div class="p">Inspection task for that room + note for next briefing</div><div class="w">Executive housekeeper</div></div>
+          <div class="sig"><div class="s">A staff member praised by name</div><div class="ar2"></div><div class="p">Recognition entry under the points policy</div><div class="w">Department head</div></div>
+          <div class="sig"><div class="s">Negative review unanswered 24 h</div><div class="ar2"></div><div class="p">Draft reply in the guest's language</div><div class="w">Duty manager</div></div>
+          <div class="sig"><div class="s">An area's score falling 3 weeks</div><div class="ar2"></div><div class="p">Item on the weekly digest, with the reviews behind it</div><div class="w">General manager</div></div>
+        </div>
+      </div>
+      <div class="col a" style="width:430px">
+        <div class="card bd-bad"><h3 class="c-bad">What the AI never does</h3>
+          <ul class="list x"><li>Set or suggest a price</li><li>Open a work order by itself</li><li>Publish a reply</li><li>Receive guest records (review text only)</li><li>Decide anything about a staff member</li></ul></div>
+        <div class="callout"><span class="tag">Tested</span><p>Models score ~70–79% on Saudi dialect. So <b>200+ real Coralya reviews</b> are labelled by two people; an area that misses the agreed accuracy stays advisory. Re-checked quarterly.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     15 · FRONT OFFICE — RESERVATION LIFECYCLE
+     ============================================================ -->
+<section class="slide" data-title="Front office: the stay lifecycle" data-section="D · Operations">
+  <div class="top"><div><div class="kicker a">D · Daily operations</div><h2 class="a">Front office: one stay, from enquiry to check-out</h2></div><div class="sheet a">Sheet 11</div></div>
+  <div class="body">
+    <div class="sm a">
+      <div class="node" style="--acc:var(--muted)"><b>Enquiry</b><span>Individual, group or allotment</span></div><div class="edge"></div>
+      <div class="node" style="--acc:var(--erp)"><b>Reserved</b><span>Deposit, guarantee &amp; cancellation rules follow the rate plan</span></div><div class="edge"></div>
+      <div class="node" style="--acc:var(--pms)"><b>Checked in</b><span>ID scan, e-signature, key card, Shomoos/NTMP sent</span></div><div class="edge"></div>
+      <div class="node" style="--acc:var(--ai)"><b>In house</b><span>Charges, payments, routing to company folio</span></div><div class="edge"></div>
+      <div class="node" style="--acc:var(--crm)"><b>Checked out</b><span>Express check-out, invoice by WhatsApp/email</span></div>
+    </div>
+    <div class="rack a" id="rack">
+      <div class="rr hd"><div>Room · 2nd floor</div><div>Thu 14</div><div>Fri 15</div><div>Sat 16</div><div>Sun 17</div><div>Mon 18</div><div>Tue 19</div><div>Wed 20</div><div>Thu 21</div><div>Fri 22</div><div>Sat 23</div></div>
+      <div class="rr"><div class="rn"><span class="dot" style="background:var(--ok)"></span>201 · Std</div><div class="bar" style="left:calc(150px + (100% - 150px)*0/10);width:calc((100% - 150px)*3/10 - 6px);background:var(--pms)">Al-Harbi · Booking.com</div><div class="bar" style="left:calc(150px + (100% - 150px)*3/10);width:calc((100% - 150px)*2/10 - 6px);background:var(--erp)">Company · 2 nights</div></div>
+      <div class="rr"><div class="rn"><span class="dot" style="background:var(--warn)"></span>202 · Std</div><div class="bar" style="left:calc(150px + (100% - 150px)*0/10);width:calc((100% - 150px)*2/10 - 6px);background:#5d7fa3">Arrives 15:00</div><div class="bar" style="left:calc(150px + (100% - 150px)*4/10);width:calc((100% - 150px)*4/10 - 6px);background:var(--ai)">Tour group · block of 8</div></div>
+      <div class="rr"><div class="rn"><span class="dot" style="background:var(--ok)"></span>203 · Suite</div><div class="bar" style="left:calc(150px + (100% - 150px)*0/10);width:calc((100% - 150px)*6/10 - 6px);background:var(--crm)">Al-Qahtani · Direct · long stay</div><div class="bar" style="left:calc(150px + (100% - 150px)*7/10);width:calc((100% - 150px)*3/10 - 6px);background:var(--pms)">Family · Agoda</div></div>
+      <div class="rr"><div class="rn"><span class="dot" style="background:var(--bad)"></span>204 · Suite</div><div class="bar" style="left:calc(150px + (100% - 150px)*0/10);width:calc((100% - 150px)*3/10 - 6px);background:repeating-linear-gradient(45deg,#7a2f3a,#7a2f3a 8px,#5e2430 8px,#5e2430 16px);color:#fff">Out of order · AC unit</div><div class="bar" style="left:calc(150px + (100% - 150px)*4/10);width:calc((100% - 150px)*4/10 - 6px);background:var(--ai)">Tour group · block of 8</div></div>
+      <div class="rr"><div class="rn"><span class="dot" style="background:var(--ok)"></span>205 · Family</div><div class="bar" style="left:calc(150px + (100% - 150px)*1/10);width:calc((100% - 150px)*2/10 - 6px);background:#8a9bb0">Walk-in hold</div><div class="bar" style="left:calc(150px + (100% - 150px)*5/10);width:calc((100% - 150px)*3/10 - 6px);background:var(--crm)">Al-Otaibi · Direct</div></div>
+    </div>
+    <div class="g4">
+      <div class="card flat bd-pms a"><h4>Room rack</h4><p>Moves, split stays, upgrades and group blocks by <b>drag &amp; drop</b>; rate and folio follow, checked against availability.</p></div>
+      <div class="card flat bd-erp a"><h4>Folio &amp; cashiering</h4><p>Charges, payments, deposits, routing to a company or second folio. Cashier shifts with opening &amp; closing counts.</p></div>
+      <div class="card flat bd-crm a"><h4>Roles &amp; limits</h4><p>A night auditor can't change a rate plan. An override above an agent's limit asks a manager on the spot.</p></div>
+      <div class="card flat bd-warn a"><h4>Contingency</h4><p>If the connection drops, the desk works from a scheduled pack and reconciles when it returns.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     16 · DISTRIBUTION
+     ============================================================ -->
+<section class="slide" data-title="Distribution &amp; direct booking" data-section="D · Operations">
+  <div class="top"><div><div class="kicker a">D · Daily operations</div><h2 class="a">Distribution: one truth, published everywhere at once</h2></div><div class="sheet a">Sheet 12</div></div>
+  <div class="body">
+    <div class="dist a">
+      <div class="box core"><div class="kicker" style="margin-bottom:6px">The platform</div><h3>One source of truth</h3><p>Rate plans, availability &amp; restrictions for every room type and night. Plus our own <b>direct booking engine</b> (mada, cards, Apple Pay).</p></div>
+      <div class="biarrow"><i></i><i class="back"></i></div>
+      <div class="box cm"><div class="kicker" style="margin-bottom:6px;color:var(--erp)">Certified link</div><h3>Channel manager API</h3><p>Pushes each change within seconds. Runs a full comparison every night. Mismatch monitor raises any difference.</p></div>
+      <div class="biarrow"><i></i><i class="back"></i></div>
+      <div class="otas">
+        <div class="ota">Booking.com <span>OTA</span></div><div class="ota">Agoda <span>OTA</span></div><div class="ota">Expedia <span>OTA</span></div><div class="ota">Trip.com <span>OTA</span></div><div class="ota">Google free booking links <span>Meta</span></div>
+        <div class="ota" style="opacity:.55">Almosafer · Gathern <span>extranet for now</span></div>
+      </div>
+    </div>
+    <div class="row a" style="gap:16px;align-items:center"><span class="pill" style="color:var(--pms)">→ rates &amp; availability out</span><span class="pill" style="color:var(--crm)">← reservations back: received once, acknowledged, deducted from every other channel in the same transaction</span></div>
+    <div class="g3">
+      <div class="card bd-pms a"><h3>Rates &amp; restrictions</h3><p>Rate ladder + derived plans (breakfast, non-refundable, long stay). Min stay, closed to arrival/departure, stop-sell, by channel.</p></div>
+      <div class="card bd-ai a"><h3>Allotments</h3><p>Blocks by partner, pickup vs block, automatic release at each contract's cut-off with notice to the partner.</p></div>
+      <div class="card bd-erp a"><h3>Commission reconciliation</h3><p>Each OTA statement matched to checked-out stays. No-shows &amp; cancellations listed for dispute within the deadline.</p></div>
+    </div>
+    <div class="callout bad a"><span class="tag">Riskiest hour</span><p>Moving OTA connections to the new channel manager is where overbooking can happen. <b>One channel at a time</b>, in a low-occupancy window, availability held back, full comparison before the next. Every mapping reversible.</p></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     17 · HOUSEKEEPING & MAINTENANCE
+     ============================================================ -->
+<section class="slide" data-title="Housekeeping &amp; maintenance" data-section="D · Operations">
+  <div class="top"><div><div class="kicker a">D · Daily operations</div><h2 class="a">Housekeeping &amp; maintenance: the room status loop</h2></div><div class="sheet a">Sheet 13</div></div>
+  <div class="row body" style="gap:40px;align-items:center">
+    <div class="cycle-wrap a" id="cycle">
+      <svg viewBox="0 0 560 520"><defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5f7a96"/></marker></defs>
+        <circle cx="280" cy="260" r="190" fill="none" stroke="#224466" stroke-width="3" stroke-dasharray="10 10"><animate attributeName="stroke-dashoffset" from="0" to="-40" dur="1.5s" repeatCount="indefinite"/></circle>
+        <text x="280" y="250" text-anchor="middle" fill="#eaf1f8" font-size="22" font-weight="700" font-family="Segoe UI, sans-serif">One tap on a phone</text>
+        <text x="280" y="280" text-anchor="middle" fill="#8fa8c2" font-size="16" font-family="Segoe UI, sans-serif">→ ready on the desk's screen</text>
+        <text x="280" y="304" text-anchor="middle" fill="#8fa8c2" font-size="16" font-family="Segoe UI, sans-serif">a moment later</text>
+      </svg>
+      <div class="cnode" style="--acc:var(--bad);left:280px;top:70px"><b>Dirty</b><span>Guest departed</span></div>
+      <div class="cnode" style="--acc:var(--warn);left:470px;top:260px"><b>Cleaning</b><span>Attendant starts</span></div>
+      <div class="cnode" style="--acc:var(--pms);left:280px;top:450px"><b>Clean</b><span>Checklist done</span></div>
+      <div class="cnode" style="--acc:var(--ok);left:90px;top:260px"><b>Inspected</b><span>Ready to sell</span></div>
+    </div>
+    <div class="col grow">
+      <div class="g2">
+        <div class="card bd-pms a"><h3>Attendant app</h3><p>Today's rooms in working order. Icons first, works offline. Rooms shared by workload; <b>departures with a guest waiting come first</b>.</p></div>
+        <div class="card bd-ok a"><h3>Inspection</h3><p>Checklist per room type. A failed item becomes a task for the attendant or a ticket for maintenance.</p></div>
+        <div class="card bd-bad a"><h3>Out of order</h3><p>A maintenance ticket removes the room <b>from sale on every channel</b> automatically, and returns it when the ticket closes.</p></div>
+        <div class="card bd-erp a"><h3>Preventive &amp; assets</h3><p>Schedules per asset (AC units, water heaters, lifts, kitchen). Cost accumulates per asset, so a repeat failure shows itself.</p></div>
+      </div>
+      <div class="flow a">
+        <div class="st" style="--acc:var(--crm)"><div class="t">Raised by</div><p>Staff, inspections, guest WhatsApp, review signals</p></div><div class="ar"></div>
+        <div class="st" style="--acc:var(--warn)"><div class="t">Ticket</div><p>Priority, response target, photos, parts, time</p></div><div class="ar"></div>
+        <div class="st" style="--acc:var(--ok)"><div class="t">Closed</div><p>Room back on sale, asset history updated</p></div>
+      </div>
+      <div class="callout ok a"><span class="tag">Live early</span><p>These two apps go into use in <b>week 5</b>, before the front-office cutover, fed by the current PMS's daily arrival &amp; departure lists.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     18 · F&B
+     ============================================================ -->
+<section class="slide" data-title="Food &amp; beverage" data-section="D · Operations">
+  <div class="top"><div><div class="kicker a">D · Daily operations</div><h2 class="a">Food &amp; beverage: one sale, four effects at once</h2></div><div class="sheet a">Sheet 13</div></div>
+  <div class="body">
+    <div class="flow a">
+      <div class="st" style="--acc:var(--crm)"><div class="t">Order</div><h3>POS or QR code</h3><p>Restaurant, café, room service. Tables, modifiers, split bills, permissioned discounts.</p></div><div class="ar"></div>
+      <div class="st" style="--acc:var(--warn)"><div class="t">Kitchen</div><h3>Kitchen display</h3><p>Routed by preparation station, with timers.</p></div><div class="ar"></div>
+      <div class="st" style="--acc:var(--pms)"><div class="t">Check</div><h3>Charge to room?</h3><p>Guest's stay &amp; credit limit checked first. A checked-out guest is refused.</p></div><div class="ar"></div>
+      <div class="st" style="--acc:var(--ai)"><div class="t">Invoice</div><h3>ZATCA</h3><p>Simplified invoice for walk-ins. Each POS device is its own e-invoicing unit.</p></div>
+    </div>
+    <div class="g4">
+      <div class="big a" style="--acc:var(--pms)"><b>Folio</b><span>The charge is on the guest's folio before the plate arrives.</span></div>
+      <div class="big a" style="--acc:var(--erp)"><b>Stock</b><span>Each sale deducts its recipe ingredients. Low stock raises a purchase request.</span></div>
+      <div class="big a" style="--acc:var(--ai)"><b>Ledger</b><span>Reaches the general ledger at night audit. No re-keying of POS totals.</span></div>
+      <div class="big a" style="--acc:var(--crm)"><b>Guest</b><span>Spend by department appears on the guest's CRM profile.</span></div>
+    </div>
+    <div class="g2">
+      <div class="card bd-ok a"><h3>Done when · outlets</h3><ul class="list v"><li>A charge to a checked-out guest is refused</li><li>Every invoice type passes ZATCA's validation</li><li>End-of-day totals match cash, card and room charges</li><li>Orders continue offline and sync when the connection returns</li></ul></div>
+      <div class="callout warn" style="align-self:start"><span class="tag">Decision at Gate 0</span><p>If our outlets already run a POS the team values, it can be <b>integrated instead of replaced</b>, with charges posting to the folio through its interface.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     19 · GUEST JOURNEY (CRM)
+     ============================================================ -->
+<section class="slide" data-title="Guest journey (CRM)" data-section="D · Operations">
+  <div class="top"><div><div class="kicker a">D · Daily operations</div><h2 class="a">The guest journey, automated where it helps</h2></div><div class="sheet a">Sheet 14</div></div>
+  <div class="body">
+    <div class="journey">
+      <div class="jstep a"><div class="dot">1</div><div class="ph">Booked</div><h3>Confirm</h3><p>Confirmation in the guest's language, with the invoice for any deposit.</p></div>
+      <div class="jstep a"><div class="dot">2</div><div class="ph">Before</div><h3>Prepare</h3><p>Pre-arrival form, arrival time; offers: transfer, breakfast, late check-out.</p></div>
+      <div class="jstep a"><div class="dot">3</div><div class="ph">Arrival</div><h3>Recognise</h3><p>The desk sees history, preferences and any open issue.</p></div>
+      <div class="jstep a"><div class="dot">4</div><div class="ph">In stay</div><h3>Serve</h3><p>A WhatsApp request becomes a timed task for the right department.</p></div>
+      <div class="jstep a"><div class="dot">5</div><div class="ph">Departure</div><h3>Close</h3><p>Invoice sent, a thank-you, and a private "how was it?"</p></div>
+      <div class="jstep a"><div class="dot">6</div><div class="ph">After</div><h3>Return</h3><p>Review request to satisfied guests. A member rate for the next stay.</p></div>
+    </div>
+    <div class="profile a">
+      <div>
+        <div class="small" style="letter-spacing:.12em;text-transform:uppercase">What the desk sees at check-in · sample</div>
+        <h3 style="font-size:26px;margin-top:6px">Mr. A. Al-Harbi</h3>
+        <div class="row" style="gap:8px;flex-wrap:wrap"><span class="pill" style="color:var(--crm)">Returning · 6 stays</span><span class="pill" style="color:var(--erp)">Company account</span><span class="pill" style="color:var(--pms)">WhatsApp · Arabic</span></div>
+        <div class="kp"><div><span>Nights</span><b>19</b></div><div><span>Spend · SAR</span><b>11,840</b></div><div><span>Last review</span><b>9/10</b></div></div>
+        <p class="small">Prefers: high floor · extra pillows · late check-out</p>
+      </div>
+      <div class="tl">
+        <div><span>Today</span>Arrives 15:00, 2 nights, suite. Pre-arrival form complete. Airport transfer booked.</div>
+        <div><span>Nov 2026</span>Review praised reception. Reported AC noise in 207 → ticket closed, unit replaced.</div>
+        <div><span>Nov 2026</span>Invoice to company, 30-day terms. Paid on day 22.</div>
+        <div class="sg"><span>Suggested</span>Offer room 203, not 207. Late check-out is available on Saturday.</div>
+      </div>
+    </div>
+    <div class="g3">
+      <div class="card flat bd-crm a"><h4>Consent</h4><p>What each guest agreed to receive, and when. Opting out takes one tap; no message ever goes to an opted-out guest.</p></div>
+      <div class="card flat bd-ai a"><h4>Segments</h4><p>By origin, purpose, channel, spend and recency. A segment becomes a list for a member rate or seasonal message.</p></div>
+      <div class="card flat bd-bad a"><h4>Service recovery</h4><p>A complaint during the stay alerts the duty manager <b>while the guest is still in the hotel</b>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     20 · COMPANIES & TOUR OPERATORS
+     ============================================================ -->
+<section class="slide" data-title="Companies &amp; tour operators" data-section="D · Operations">
+  <div class="top"><div><div class="kicker a">D · Daily operations</div><h2 class="a">B2B: from a lead to a bookable contract, no re-keying</h2></div><div class="sheet a">Sheet 14</div></div>
+  <div class="body">
+    <div class="flow a">
+      <div class="st" style="--acc:var(--muted)"><div class="t">1 · Account</div><h3>Company / TO</h3><p>Companies, government bodies, tour operators, agents, contacts, registration documents.</p></div><div class="ar"></div>
+      <div class="st" style="--acc:var(--ai)"><div class="t">2 · Pipeline</div><h3>Lead → quote</h3><p>Quote built from live availability and the rate ladder.</p></div><div class="ar"></div>
+      <div class="st" style="--acc:var(--crm)"><div class="t">3 · Contract</div><h3>Sign</h3><p>Negotiated rates, allotments, release days, credit limit.</p></div><div class="ar"></div>
+      <div class="st" style="--acc:var(--pms)"><div class="t">4 · Portal</div><h3>Partner books</h3><p>Partners book and upload rooming lists in their own portal.</p></div><div class="ar"></div>
+      <div class="st" style="--acc:var(--erp)"><div class="t">5 · Review</div><h3>Account review</h3><p>Room nights, revenue net of commission, unused allotment, payment record.</p></div>
+    </div>
+    <div class="fan a">
+      <div class="src"><div class="kicker" style="color:var(--crm)">One action</div><h3 style="font-size:28px">"Sign contract"</h3><p>e.g. a company contracts 20 rooms a month</p></div>
+      <svg viewBox="0 0 120 300" aria-hidden="true"><g stroke="#5f7a96" stroke-width="2" fill="none"><path d="M0 150 C60 150 60 40 116 40"/><path d="M0 150 L116 150"/><path d="M0 150 C60 150 60 260 116 260"/></g><g fill="#5f7a96"><path d="M108 34 L118 40 L108 46z"/><path d="M108 144 L118 150 L108 156z"/><path d="M108 254 L118 260 L108 266z"/></g></svg>
+      <div class="outs">
+        <div class="card bd-pms" style="padding:14px 18px"><h3 class="c-pms">Rate plan created</h3><p>Their negotiated rate, live on the platform.</p></div>
+        <div class="card bd-ai" style="padding:14px 18px"><h3 class="c-ai">Allotment block created</h3><p>Bookable immediately, with release days enforced.</p></div>
+        <div class="card bd-erp" style="padding:14px 18px"><h3 class="c-erp">Ledger account created</h3><p>City-ledger account with credit limit and terms.</p></div>
+      </div>
+    </div>
+    <div class="callout ok a"><span class="tag">Owner's question answered</span><p>"What does this tour operator really earn us?" Room revenue net of commission, F&amp;B spend, unused allotment and payment record, <b>on one screen</b>. History of unused rooms informs the next contract.</p></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     21 · FINANCE & E-INVOICING
+     ============================================================ -->
+<section class="slide" data-title="Finance, night audit &amp; ZATCA" data-section="D · Operations">
+  <div class="top"><div><div class="kicker a">D · Daily operations</div><h2 class="a">Finance: night audit closes the day, ZATCA clears the invoice</h2></div><div class="sheet a">Sheet 15</div></div>
+  <div class="body">
+    <div>
+      <h4 class="a">Night audit · every night</h4>
+      <div class="flow a">
+        <div class="st" style="--acc:var(--ai)"><div class="t">1</div><h3>Post charges</h3><p>Room and tax charges posted to every in-house folio.</p></div><div class="ar"></div>
+        <div class="st" style="--acc:var(--ai)"><div class="t">2</div><h3>Check folios</h3><p>Every folio checked; exceptions listed.</p></div><div class="ar"></div>
+        <div class="st" style="--acc:var(--ai)"><div class="t">3</div><h3>Close shifts</h3><p>Cashier shifts closed with counts.</p></div><div class="ar"></div>
+        <div class="st" style="--acc:var(--ai)"><div class="t">4</div><h3>Roll &amp; lock</h3><p>Business date rolls; the day is locked.</p></div><div class="ar"></div>
+        <div class="st" style="--acc:var(--erp)"><div class="t">5</div><h3>Journal &amp; report</h3><p>Balanced journal to ledger. Manager's report emailed.</p></div>
+      </div>
+    </div>
+    <div class="split">
+      <div class="lane a"><h3><span class="pill" style="color:var(--erp)">B2B</span> Standard tax invoice · to companies</h3>
+        <div class="flow"><div class="st"><h3>Create</h3><p>UBL XML, signature, hash chain, QR</p></div><div class="ar"></div><div class="st" style="border-color:var(--erp)"><h3>Clear first</h3><p>Sent to Fatoora in real time</p></div><div class="ar"></div><div class="st"><h3>Issue</h3><p>Only after clearance</p></div></div></div>
+      <div class="lane a"><h3><span class="pill" style="color:var(--crm)">B2C</span> Simplified invoice · to guests &amp; walk-ins</h3>
+        <div class="flow"><div class="st"><h3>Issue</h3><p>Signed, given to guest</p></div><div class="ar"></div><div class="st" style="border-color:var(--crm)"><h3>Queue</h3><p>Reporting queue</p></div><div class="ar"></div><div class="st"><h3>Report</h3><p>To Fatoora within 24 h</p></div></div></div>
+    </div>
+    <div class="g4">
+      <div class="card flat bd-erp a"><h4>City ledger</h4><p>Company &amp; TO accounts: credit limits, ageing, statements, payment allocation.</p></div>
+      <div class="card flat bd-pms a"><h4>Reconciliation</h4><p>Gateway &amp; terminal settlements matched to folio payments daily. Differences listed, not hidden.</p></div>
+      <div class="card flat bd-ai a"><h4>General ledger · Stage 5</h4><p>Double entry, departmental chart of accounts, payables, bank &amp; cash, period close, departmental P&amp;L.</p></div>
+      <div class="card flat bd-crm a"><h4>Signing keys</h4><p>Held in a key vault, cannot be exported. Taxes &amp; fees are dated settings: a law change is a setting, not a release.</p></div>
+    </div>
+    <div class="callout warn a"><span class="tag">Switched on last, proven first</span><p>Until the ledger is proven, a balanced daily journal feeds our current accounting system. <b>30 past days replayed + 14 parallel night audits</b> must match, and the GL must match <b>two replayed month-ends + one live close</b>.</p></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     22 · PURCHASING, STORES & PEOPLE
+     ============================================================ -->
+<section class="slide" data-title="Purchasing, stores &amp; people" data-section="D · Operations">
+  <div class="top"><div><div class="kicker a">D · Daily operations</div><h2 class="a">Purchasing, stores &amp; people</h2></div><div class="sheet a">Sheet 16</div></div>
+  <div class="body">
+    <div>
+      <h4 class="a">Procure to pay</h4>
+      <div class="flow a">
+        <div class="st" style="--acc:var(--crm)"><div class="t">Request</div><h3>Department needs</h3><p>Kitchen, housekeeping or maintenance. Or auto from low stock.</p></div><div class="ar"></div>
+        <div class="st" style="--acc:var(--warn)"><div class="t">Approve</div><h3>Purchase order</h3><p>Approval by amount; quotes compared for larger buys.</p></div><div class="ar"></div>
+        <div class="st" style="--acc:var(--pms)"><div class="t">Receive</div><h3>On a phone</h3><p>Quantities + photo of the delivery note.</p></div><div class="ar"></div>
+        <div class="st" style="--acc:var(--ai)"><div class="t">Match</div><h3>3-way match</h3><p>Supplier invoice matched to order and receipt.</p></div><div class="ar"></div>
+        <div class="st" style="--acc:var(--erp)"><div class="t">Pay</div><h3>Ledger &amp; payment run</h3><p>Reaches the ledger with no re-keying.</p></div>
+      </div>
+    </div>
+    <div>
+      <h4 class="a">Roster to wage file</h4>
+      <div class="flow a">
+        <div class="st" style="--acc:var(--pms)"><div class="t">Plan</div><h3>Roster</h3><p>Shifts, swaps, leave.</p></div><div class="ar"></div>
+        <div class="st" style="--acc:var(--pms)"><div class="t">Clock in</div><h3>Attendance</h3><p>Device, or phone inside the hotel's boundary.</p></div><div class="ar"></div>
+        <div class="st" style="--acc:var(--warn)"><div class="t">Calculate</div><h3>Payroll prep</h3><p>Overtime &amp; lateness from the roster; rules from our HR.</p></div><div class="ar"></div>
+        <div class="st" style="--acc:var(--erp)"><div class="t">Output</div><h3>Wage file</h3><p>For the bank and Mudad. Qiwa &amp; GOSI stay the record.</p></div>
+      </div>
+    </div>
+    <div class="g4">
+      <div class="card flat bd-erp a"><h4>Stores &amp; costing</h4><p>Main store, kitchen, housekeeping, minibar. Recipe cost per dish; supplies cost per occupied room.</p></div>
+      <div class="card flat bd-pms a"><h4>Records</h4><p>Alerts before an Iqama, health certificate or contract expires.</p></div>
+      <div class="card flat bd-crm a"><h4>Saudisation view</h4><p>Headcount vs targets: 40% from Jun 2026, 45% Jan 2027, 50% Jan 2028.</p></div>
+      <div class="card flat bd-ai a"><h4>Recognition points</h4><p>From verified events only (upsell, first-pass inspection, named praise). Never reduces pay; HR approves payouts.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     23 · MANAGEMENT & BI
+     ============================================================ -->
+<section class="slide" data-title="Management &amp; BI" data-section="D · Operations">
+  <div class="top"><div><div class="kicker a">D · Daily operations</div><h2 class="a">The owner's two minutes: one set of numbers</h2></div><div class="sheet a">Sheet 17 · sample figures</div></div>
+  <div class="row body" style="gap:24px">
+    <div class="dash grow a">
+      <div class="row" style="justify-content:space-between;align-items:center"><b style="font-size:19px">Coralya Jazan · Yesterday</b><span class="small">Wed 13 Jan 2027 · 07:00 flash report on WhatsApp &amp; email</span></div>
+      <div class="kpis">
+        <div class="kpi"><span>Occupancy</span><b class="c-pms">71%</b><i>▲ 4 pts vs last year</i></div>
+        <div class="kpi"><span>ADR · SAR</span><b class="c-erp">232</b><i>▲ 6% vs last year</i></div>
+        <div class="kpi"><span>RevPAR · SAR</span><b class="c-crm">165</b><i>▲ 12% vs last year</i></div>
+        <div class="kpi"><span>Net RevPAR · SAR</span><b class="c-ai">148</b><i style="color:var(--muted)">After commission</i></div>
+      </div>
+      <div class="g3" style="gap:22px">
+        <div><h4>Room nights by channel</h4>
+          <div class="hbar"><span>Booking.com</span><div class="tr"><i style="--w:38%;--acc:var(--pms)"></i></div><b>38%</b></div>
+          <div class="hbar"><span>Direct</span><div class="tr"><i style="--w:24%;--acc:var(--crm)"></i></div><b>24%</b></div>
+          <div class="hbar"><span>B2B contracts</span><div class="tr"><i style="--w:19%;--acc:var(--erp)"></i></div><b>19%</b></div>
+          <div class="hbar"><span>Agoda</span><div class="tr"><i style="--w:14%;--acc:var(--ai)"></i></div><b>14%</b></div>
+          <div class="hbar"><span>Other</span><div class="tr"><i style="--w:5%;--acc:var(--muted)"></i></div><b>5%</b></div></div>
+        <div><h4>Needs attention</h4>
+          <div class="att">Rate proposals waiting <b>4</b></div><div class="att">Maintenance past target <b>3</b></div><div class="att">Reviews unanswered <b>2</b></div><div class="att">Partner invoices overdue <b>1</b></div></div>
+        <div><h4>Review score by area · 90 days</h4>
+          <div class="hbar"><span>Staff</span><div class="tr"><i style="--w:89%;--acc:var(--ok)"></i></div><b>8.9</b></div>
+          <div class="hbar"><span>Location</span><div class="tr"><i style="--w:86%;--acc:var(--ok)"></i></div><b>8.6</b></div>
+          <div class="hbar"><span>Cleanliness</span><div class="tr"><i style="--w:81%;--acc:var(--warn)"></i></div><b>8.1</b></div>
+          <div class="hbar"><span>Maintenance</span><div class="tr"><i style="--w:74%;--acc:var(--bad)"></i></div><b>7.4</b></div></div>
+      </div>
+    </div>
+    <div class="col a" style="width:380px">
+      <div class="card bd-pms"><h4>Drill-down</h4><p>Every figure opens the reservations, folio lines or invoices behind it.</p></div>
+      <div class="card bd-erp"><h4>Financial view</h4><p>Departmental P&amp;L, receivables ageing, cash, GOP per room once purchasing &amp; payroll are live.</p></div>
+      <div class="card bd-ai"><h4>Portfolio-ready</h4><p>Property switcher and group roll-up for the next Trust Gate property.</p></div>
+      <div class="card bd-crm"><h4>Administration</h4><p>Roles &amp; approval limits, 2-factor sign-in, an <b>uneditable audit trail</b> of who changed what.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     24 · DAY IN THE LIFE (end-to-end)
+     ============================================================ -->
+<section class="slide" data-title="A day in the hotel, end to end" data-section="D · Operations">
+  <div class="top"><div><div class="kicker a">D · Daily operations</div><h2 class="a">Putting it together: one day in the hotel</h2></div><div class="sheet a">Synthesis of Sheets 09–17</div></div>
+  <div class="body">
+    <table class="t a">
+      <thead><tr><th style="width:110px">Time</th><th style="width:250px">Who</th><th>What happens in the platform</th><th style="width:220px">Module</th></tr></thead>
+      <tbody>
+        <tr><td>06:00</td><td>Revenue engine</td><td>Collects bookings, pickup, competitor rates, events &amp; review scores; builds 90-day proposals.</td><td><span class="pill" style="color:var(--ai)">Revenue engine</span></td></tr>
+        <tr><td>07:00</td><td>Owner / GM</td><td>Receives the flash report on WhatsApp: yesterday's KPIs, today's arrivals, 30-day pickup.</td><td><span class="pill" style="color:var(--ai)">Management BI</span></td></tr>
+        <tr><td>08:00</td><td>Revenue manager</td><td>Approves / edits the morning rate sheet → channel manager publishes to all OTAs &amp; direct.</td><td><span class="pill" style="color:var(--pms)">Distribution</span></td></tr>
+        <tr><td>09:00</td><td>Housekeeping</td><td>Attendants get today's rooms on their phone; departures with guests waiting first.</td><td><span class="pill" style="color:var(--pms)">Housekeeping app</span></td></tr>
+        <tr><td>11:00</td><td>Reputation</td><td>New review mentions AC in 207 → ticket proposed to maintenance supervisor; draft reply to duty manager.</td><td><span class="pill" style="color:var(--ai)">Reputation</span></td></tr>
+        <tr><td>13:00</td><td>Restaurant</td><td>Lunch charged to room → folio, stock deducted, ZATCA invoice; guest profile updated.</td><td><span class="pill" style="color:var(--crm)">F&amp;B · CRM</span></td></tr>
+        <tr><td>15:00</td><td>Front desk</td><td>Returning guest checks in: ID scanned, history shown, key card issued, Shomoos &amp; NTMP sent.</td><td><span class="pill" style="color:var(--pms)">Front office</span></td></tr>
+        <tr><td>18:00</td><td>Sales</td><td>Tour operator uploads a rooming list in the partner portal against its allotment.</td><td><span class="pill" style="color:var(--crm)">Partner CRM</span></td></tr>
+        <tr><td>Anytime</td><td>Guest</td><td>Asks for extra pillows on WhatsApp → timed task to housekeeping → guest told when done.</td><td><span class="pill" style="color:var(--crm)">Guest journey</span></td></tr>
+        <tr><td>Night</td><td>Night auditor</td><td>Night audit posts charges, closes shifts, locks the day, sends a balanced journal to the ledger.</td><td><span class="pill" style="color:var(--erp)">Finance</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================
+     25 · COMPLIANCE
+     ============================================================ -->
+<section class="slide" data-title="Compliance &amp; data protection" data-section="E · Compliance &amp; tech">
+  <div class="top"><div><div class="kicker a">E · Compliance &amp; tech</div><h2 class="a">Compliance: who we answer to, and what's gated</h2></div><div class="sheet a">Sheet 18</div></div>
+  <div class="body">
+    <div class="ob a">
+      <div class="h">Obligation</div><div class="h">What it requires</div><div class="h">How the platform meets it</div><div class="h">Route</div>
+      <div class="n">ZATCA e-invoicing Phase 2</div><div>Signed XML; standard invoices cleared in real time; simplified reported within 24 h.</div><div>Platform is its own e-invoicing solution. No vendor approval list.</div><div class="st-open">OPEN · self-service</div>
+      <div class="n">NTMP · Ministry of Tourism</div><div>Direct link to the National Tourism Monitoring Platform is a licence condition.</div><div>Connector to the Ministry's spec; or via a registered provider.</div><div class="st-gated">GATED · registration</div>
+      <div class="n">Shomoos · Ministry of Interior</div><div>Guest identity data at the start of each stay, by portal or link.</div><div>Sent from check-in once granted; until then a portal-ordered screen for staff.</div><div class="st-gated">GATED · MOI onboarding</div>
+      <div class="n">Personal Data Protection Law</div><div>Lawful basis, minimum data, transfer safeguards, breach notice to SDAIA within 72 h.</div><div>Hosting in KSA, IDs encrypted field by field, consent &amp; retention per guest, breach procedure.</div><div class="st-open">OPEN · counsel confirms</div>
+      <div class="n">Card data (PCI DSS)</div><div>Card schemes' security standard.</div><div>Card numbers only in gateway hosted fields &amp; terminal. Platform keeps a token.</div><div class="st-onb">ONBOARDING · gateway</div>
+    </div>
+    <h4 class="a" style="margin-bottom:-8px">Guest data, from arrival to deletion</h4>
+    <div class="flow a">
+      <div class="st" style="--acc:var(--pms)"><div class="t">Collected</div><p>Only what the stay and law require: ID, contact, the stay.</p></div><div class="ar"></div>
+      <div class="st" style="--acc:var(--pms)"><div class="t">Stored</div><p>In the Kingdom. Document numbers &amp; images encrypted apart from the record.</p></div><div class="ar"></div>
+      <div class="st" style="--acc:var(--erp)"><div class="t">Seen by</div><p>Roles that need it. An attendant sees a name and room, not a passport.</p></div><div class="ar"></div>
+      <div class="st" style="--acc:var(--crm)"><div class="t">Shared</div><p>Shomoos &amp; NTMP by law; gateway for payment. Never marketing without consent.</p></div><div class="ar"></div>
+      <div class="st" style="--acc:var(--muted)"><div class="t">Kept</div><p>For the period tax &amp; security rules require, then anonymised.</p></div>
+    </div>
+    <div class="callout bad a"><span class="tag">Gate 2 condition</span><p>Until NTMP &amp; Shomoos are granted and tested, the <b>current PMS stays the system of record</b> for guest reporting and the front office does not cut over. We open both requests in week 1 with their technical file.</p></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     26 · HOSTING, SECURITY, OPS
+     ============================================================ -->
+<section class="slide" data-title="Hosting, security &amp; operations" data-section="E · Compliance &amp; tech">
+  <div class="top"><div><div class="kicker a">E · Compliance &amp; tech</div><h2 class="a">Hosting, security and service targets</h2></div><div class="sheet a">Sheets 19 · 20</div></div>
+  <div class="body">
+    <div class="bigs">
+      <div class="big a" style="--acc:var(--ok)"><b>99.5%</b><span>Monthly availability target for desk &amp; POS, measured and reported</span></div>
+      <div class="big a" style="--acc:var(--pms)"><b>15 min</b><span>Recovery point: the most data that could be lost in the worst failure</span></div>
+      <div class="big a" style="--acc:var(--erp)"><b>4 hours</b><span>Recovery time after losing the main site</span></div>
+      <div class="big a" style="--acc:var(--crm)"><b>24/7</b><span>Monitoring &amp; alerting. Technical support included for 3 months after delivery</span></div>
+    </div>
+    <div class="g3">
+      <div class="card bd-pms a"><h3>Hosting</h3><ul class="list"><li>Year 1: VPS 4 cores / 16 GB inside KSA, fees covered by J. Servo</li><li>Provider chosen at Gate 0 (Oracle Jeddah/Riyadh, Google Dammam…)</li><li>Standard containers: not locked to one provider</li><li>Dev, staging (with ZATCA sim &amp; CM test properties), production</li></ul></div>
+      <div class="card bd-crm a"><h3>Security</h3><ul class="list" style="--acc:var(--crm)"><li>Least-privilege roles, 2-factor for staff</li><li>Encrypted in transit &amp; at rest; IDs field by field</li><li>Keys &amp; secrets in a managed vault</li><li>Images scanned every build; independent pen test before cutover</li></ul></div>
+      <div class="card bd-erp a"><h3>On site</h3><ul class="list" style="--acc:var(--erp)"><li>Small bridge computer for locks, scanners, printers on a UPS</li><li>Second internet line with automatic failover</li><li>Wi-Fi survey of the floors in Stage 0</li><li>Nothing inbound opened on the firewall</li></ul></div>
+    </div>
+    <h4 class="a" style="margin-bottom:-8px">What Trust Gate holds at handover</h4>
+    <div class="g4">
+      <div class="card fill bd-pms a"><h3>The code</h3><p>Full source repository with history, build pipeline and test suite.</p></div>
+      <div class="card fill bd-erp a"><h3>The accounts</h3><p>Domain, channel manager, gateway, WhatsApp, ZATCA units: all in Trust Gate's name from day one.</p></div>
+      <div class="card fill bd-ai a"><h3>The knowledge</h3><p>Architecture decisions, runbooks, API reference, admin &amp; user guides in AR and EN.</p></div>
+      <div class="card fill bd-crm a"><h3>The data</h3><p>Database, backups and open-format export, plus a restore performed by our own team.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     27 · INTEGRATION FAILURE MODES
+     ============================================================ -->
+<section class="slide" data-title="When an integration fails" data-section="E · Compliance &amp; tech">
+  <div class="top"><div><div class="kicker a">E · Compliance &amp; tech</div><h2 class="a">What happens when an outside link fails</h2></div><div class="sheet a">Sheet 19</div></div>
+  <div class="body">
+    <table class="t a">
+      <thead><tr><th style="width:250px">Interface</th><th style="width:120px">Flow</th><th>Pattern</th><th style="width:420px">If it fails</th></tr></thead>
+      <tbody>
+        <tr><td>Channel manager</td><td>Both ways</td><td>REST + webhooks. Push on every change, full comparison nightly, each reservation taken once.</td><td>Queued and retried. Mismatch alert to reservations.</td></tr>
+        <tr><td>Fatoora (ZATCA)</td><td>Out</td><td>Clearance in the same request as issuing a standard invoice; simplified from a queue.</td><td>Simplified keep their 24 h window. A standard invoice waits and the desk is told.</td></tr>
+        <tr><td>NTMP &amp; Shomoos</td><td>Out</td><td>To each ministry's spec, with a status light on every stay.</td><td>Retried. Unsent stays listed for portal entry.</td></tr>
+        <tr><td>Payment gateway</td><td>Both ways</td><td>Hosted fields, tokens, result webhooks, daily settlement file.</td><td>Folio shows payment as pending until confirmed.</td></tr>
+        <tr><td>Locks, scanners, printers</td><td>Local</td><td>Bridge on hotel network dials out; nothing inbound opened.</td><td>Keys can be cut from the lock vendor's own console.</td></tr>
+        <tr><td>WhatsApp &amp; email</td><td>Both ways</td><td>Approved templates out, replies in, delivery status recorded.</td><td>Falls back from WhatsApp to email.</td></tr>
+        <tr><td>Market data &amp; AI model</td><td>In, out</td><td>Scheduled collection via adapter, validated; model output checked against a schema.</td><td>Engine prices on pace alone and says so. Reviews wait for a person.</td></tr>
+        <tr><td>Partner API</td><td>Both ways</td><td>Platform's own documented, versioned REST API and webhooks.</td><td>Rate limits and keys per partner.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout a"><span class="tag">Replaceable by design</span><p>Each integrated service sits behind an interface the platform owns. If a provider changes its price or terms, only the adapter is rewritten.</p></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     28 · 12-WEEK GANTT
+     ============================================================ -->
+<section class="slide" data-title="12-week programme" data-section="F · Delivery">
+  <div class="top"><div><div class="kicker a">F · Delivery</div><h2 class="a">Twelve weeks, work streams side by side</h2></div><div class="sheet a">Sheet 21 · bars approximated from the proposal</div></div>
+  <div class="body">
+    <div class="gantt a" id="gantt"></div>
+    <div class="row a" style="gap:18px;align-items:center;flex-wrap:wrap">
+      <span class="small"><span style="display:inline-block;width:26px;height:10px;border-radius:5px;background:var(--pms);vertical-align:middle"></span>&nbsp; Build / delivery</span>
+      <span class="small"><span style="display:inline-block;width:26px;height:4px;border-radius:2px;background:var(--ok);vertical-align:middle"></span>&nbsp; In daily use</span>
+      <span class="small"><span style="display:inline-block;width:26px;height:10px;border-radius:5px;background:var(--bad);vertical-align:middle"></span>&nbsp; Depends on the ministries</span>
+      <span class="small c-warn">◆ Gate weeks 1 · 5 · 8 · 12</span>
+      <span class="small">Week 1 starts once we confirm, pay the advance, name a sponsor and grant PMS report access.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     29 · SWITCH ORDER + MIGRATION
+     ============================================================ -->
+<section class="slide" data-title="Migration &amp; switch order" data-section="F · Delivery">
+  <div class="top"><div><div class="kicker a">F · Delivery</div><h2 class="a">Departments switch one at a time</h2></div><div class="sheet a">Sheet 22</div></div>
+  <div class="row body" style="gap:28px">
+    <div class="order grow">
+      <div class="ord a" style="--acc:var(--ai)"><div class="no">01</div><div><b>Revenue desk</b><p>On top of the current PMS. Nothing replaced.</p></div><div class="wk">WEEK 4</div></div>
+      <div class="ord a" style="--acc:var(--pms)"><div class="no">02</div><div><b>Housekeeping &amp; maintenance</b><p>Fed by the current PMS's daily lists.</p></div><div class="wk">WEEK 5</div></div>
+      <div class="ord a" style="--acc:var(--crm)"><div class="no">03</div><div><b>Front office, distribution, invoicing</b><p>The cutover night. Needs Gate 2.</p></div><div class="wk">WEEK 9</div></div>
+      <div class="ord a" style="--acc:var(--warn)"><div class="no">04</div><div><b>CRM and outlets</b><p>One outlet at a time.</p></div><div class="wk">WEEKS 9–11</div></div>
+      <div class="ord a" style="--acc:var(--erp)"><div class="no">05</div><div><b>Purchasing, ledger, payroll</b><p>Each after its replayed and live checks.</p></div><div class="wk">WEEKS 10–12</div></div>
+    </div>
+    <div class="col a" style="width:560px">
+      <div class="card bd-pms"><h3>What data moves</h3>
+        <table class="t" style="font-size:14px"><tbody>
+          <tr><td>Future reservations &amp; in-house guests</td><td>Counts &amp; revenue by night</td></tr>
+          <tr><td>Open folios, deposits, balances</td><td>To the halala, per guest</td></tr>
+          <tr><td>Guest profiles &amp; consent</td><td>Duplicates merged &amp; reviewed</td></tr>
+          <tr><td>Company accounts &amp; open invoices</td><td>Ageing, per account</td></tr>
+          <tr><td>Rate plans, allotments, contracts</td><td>Test bookings per channel</td></tr>
+          <tr><td>Rooms, types, assets</td><td>Walked against the building</td></tr>
+          <tr><td>2 years of daily statistics</td><td>Monthly totals</td></tr>
+        </tbody></table></div>
+      <div class="callout"><span class="tag">Archive</span><p>Closed invoices and past folios stay in the current system's archive as the legal record, exported in full for us.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     30 · CUTOVER NIGHT (interactive)
+     ============================================================ -->
+<section class="slide" data-title="The cutover night" data-section="F · Delivery">
+  <div class="top"><div><div class="kicker a">F · Delivery</div><h2 class="a">The cutover night: guests in the building, reversible</h2></div><div class="sheet a">Sheet 22 · times indicative</div></div>
+  <div class="body" id="night">
+    <div class="night-bar a"><i id="night-fill"></i></div>
+    <div class="night">
+      <div class="nstep a"><div class="tm">22:00</div><h3>Freeze</h3><p>Current PMS stops taking changes. Channels held at reduced availability.</p></div>
+      <div class="nstep a"><div class="tm">22:30</div><h3>Move</h3><p>Final export, import and the reconciliation report.</p></div>
+      <div class="nstep a"><div class="tm">00:30</div><h3>Reconcile</h3><p>Balances, in-house list and tomorrow's arrivals agreed by the night auditor.</p></div>
+      <div class="nstep a"><div class="tm">01:30</div><h3>Connect</h3><p>Channels moved one by one. ZATCA units, NTMP &amp; Shomoos switched to live.</p></div>
+      <div class="nstep a"><div class="tm">03:00</div><h3>Decide</h3><p><b>Go or roll back</b>, against criteria written in advance.</p></div>
+      <div class="nstep a"><div class="tm">06:00</div><h3>Open</h3><p>Morning shift starts on the platform, with their team at the desk.</p></div>
+    </div>
+    <div class="btn-row a"><button class="btn2 pri" id="night-play">▶ Play the night</button><span class="small" style="align-self:center">or click any step</span></div>
+    <div class="g3">
+      <div class="card bd-ai a"><h3>Rehearsed three times</h3><p>Three full migrations on staging, each with a reconciliation report. The third is timed and run by the people who do it on the night.</p></div>
+      <div class="card bd-pms a"><h3>Proven in parallel</h3><p>For two weeks before, bookings go into both systems and the two night audits are compared every morning.</p></div>
+      <div class="card bd-crm a"><h3>Reversible</h3><p>The current system stays ready for <b>72 hours</b>. Rollback criteria agreed at Gate 2; channel mappings can be restored.</p></div>
+    </div>
+    <div class="callout ok a"><span class="tag">Hypercare</span><p>From week 9 to handover they support every shift: on site for the cutover and first week, on call after. Issues reviewed each morning with the GM.</p></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     31 · QUALITY & ACCEPTANCE
+     ============================================================ -->
+<section class="slide" data-title="Quality &amp; acceptance" data-section="F · Delivery">
+  <div class="top"><div><div class="kicker a">F · Delivery</div><h2 class="a">Evidence, not assurance: how acceptance works</h2></div><div class="sheet a">Sheet 23</div></div>
+  <div class="row body" style="gap:26px">
+    <table class="t a grow" style="align-self:flex-start">
+      <thead><tr><th>Test</th><th>What it proves</th><th>When</th></tr></thead>
+      <tbody>
+        <tr><td>Rule tests</td><td>Billing, tax, inventory &amp; ledger give the right answer, incl. edge cases</td><td>Every change</td></tr>
+        <tr><td>Concurrency</td><td>Many bookings for the last room → one booking</td><td>Every change to money/inventory</td></tr>
+        <tr><td>Integration</td><td>Against CM test properties, ZATCA sandbox, gateway test mode</td><td>Nightly + each release</td></tr>
+        <tr><td>Night-audit replay</td><td>Past business days replayed, totals compared</td><td>Before parallel run</td></tr>
+        <tr><td>Pricing replay</td><td>Last year: what it would have proposed vs what sold</td><td>Before assisted mode</td></tr>
+        <tr><td>Review-reading</td><td>Model vs 200+ reviews labelled by two people</td><td>Before Gate 1, quarterly</td></tr>
+        <tr><td>User acceptance</td><td>Scripts run by our own staff, AR &amp; EN, on our devices</td><td>End of each stage</td></tr>
+        <tr><td>Load &amp; failure drills</td><td>Peak load, connection loss, DB failover</td><td>Before Gate 2, quarterly</td></tr>
+        <tr><td>Security · restore</td><td>Independent pen test · backup restored to clean env</td><td>Before Gate 2 · quarterly</td></tr>
+      </tbody>
+    </table>
+    <div class="col" style="width:520px">
+      <div class="card bd-ok a"><h3>A stage is accepted when</h3><ul class="list v"><li>Every "done when" item is demonstrated</li><li>No blocking issue is open</li><li>Each major issue has a workaround &amp; fix date</li><li>The people who use it are trained</li></ul><p class="small" style="margin-top:8px">Signed jointly by our department lead and J. Servo.</p></div>
+      <div class="grades a">
+        <div class="grade" style="--acc:var(--bad)"><b>BLOCKING</b><span>Money, tax, inventory or guest reporting wrong, or a dept can't work. Stops acceptance.</span></div>
+        <div class="grade" style="--acc:var(--warn)"><b>MAJOR</b><span>A function fails but work can be done another way.</span></div>
+        <div class="grade" style="--acc:var(--pms)"><b>MINOR</b><span>An inconvenience, wording or layout fault.</span></div>
+        <div class="grade" style="--acc:var(--ai)"><b>REQUEST</b><span>Something new → goes to change control.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     32 · TRAINING & GOVERNANCE
+     ============================================================ -->
+<section class="slide tight" data-title="Training, adoption &amp; governance" data-section="F · Delivery">
+  <div class="top"><div><div class="kicker a">F · Delivery</div><h2 class="a">Training, adoption and how we run the programme</h2></div><div class="sheet a">Sheets 24 · 25</div></div>
+  <div class="body">
+    <table class="t a">
+      <thead><tr><th style="width:260px">Group</th><th>How</th><th>Ready when</th></tr></thead>
+      <tbody>
+        <tr><td>Front desk &amp; night audit</td><td>At the desk, by shift, on a practice copy</td><td>Each agent completes arrival-to-departure script unaided</td></tr>
+        <tr><td>Reservations &amp; revenue</td><td>Working sessions with the revenue lead</td><td>Two weeks of rate sheets handled without them</td></tr>
+        <tr><td>Housekeeping &amp; maintenance</td><td>On the floor, phone in hand</td><td>A full day on the app with no paper</td></tr>
+        <tr><td>Restaurant &amp; room service</td><td>In the outlet, before service</td><td>A full service run, reconciled</td></tr>
+        <tr><td>Finance &amp; purchasing · HR</td><td>Through a real month-end · payroll run</td><td>Month closed by our team · payroll prepared by HR</td></tr>
+        <tr><td>Owner, management, admins</td><td>One to one · working sessions + written guide</td><td>Morning view replaces today's reports · new staff set up unaided</td></tr>
+      </tbody>
+    </table>
+    <div class="g4">
+      <div class="card bd-pms a"><h4>Champions</h4><p>One person per department, involved from prototypes, becomes the colleague others ask.</p></div>
+      <div class="card bd-crm a"><h4>Short guides</h4><p>One-page guide + 2-minute video per task, AR &amp; EN, opened from the screen.</p></div>
+      <div class="card bd-erp a"><h4>Adoption figures</h4><p>Weekly: sign-ins, tasks in platform vs paper, time per task, per department.</p></div>
+      <div class="card bd-ai a"><h4>Time reserved</h4><p>20–30% of programme time for training and adoption.</p></div>
+    </div>
+    <h4 class="a" style="margin-bottom:-8px">Governance rhythm</h4>
+    <div class="g4">
+      <div class="card flat a"><h3 class="c-pms">Weekly</h3><p>45-min working session with the GM and leads: progress, blockers, next week's reviews.</p></div>
+      <div class="card flat a"><h3 class="c-warn">Every 2 weeks</h3><p>Steering with our executive sponsor: decisions, priorities, escalations.</p></div>
+      <div class="card flat a"><h3 class="c-ai">Monthly</h3><p>Revenue review: results vs baseline, override log, engine rule changes.</p></div>
+      <div class="card flat a"><h3 class="c-crm">Change control</h3><p>Scope changes in writing; effect on time &amp; fees stated first. Escalation after 2 working days.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     33 · RISK REGISTER
+     ============================================================ -->
+<section class="slide" data-title="Risk register" data-section="F · Delivery">
+  <div class="top"><div><div class="kicker a">F · Delivery</div><h2 class="a">Risk register: what could go wrong, and the response</h2></div><div class="sheet a">Sheet 27</div></div>
+  <div class="risk body">
+    <div class="rcol a" style="--acc:var(--bad)"><b>High likelihood</b>
+      <div class="ritem"><b>NTMP / Shomoos registration slow or refused</b><span>Requests in week 1; registered provider as 2nd route; current PMS keeps reporting.</span><em>OWNER · TRUST GATE</em></div>
+      <div class="ritem"><b>12 weeks leaves little room for late access, data or decisions</b><span>Access &amp; history in hand before week 1; reviews within 2 days; daily issue list.</span><em>OWNER · JOINT</em></div>
+      <div class="ritem"><b>Scope grows on a platform this broad</b><span>Gates, written change control, backlog ranked by the sponsor.</span><em>OWNER · JOINT</em></div>
+    </div>
+    <div class="rcol a" style="--acc:var(--warn)"><b>Medium likelihood</b>
+      <div class="ritem"><b>Channel switch causes overbooking</b><span>One channel at a time, quiet week, reversible mappings.</span><em>J. SERVO</em></div>
+      <div class="ritem"><b>Market-data provider restricted</b><span>Adapter + second provider; engine falls back to pace.</span><em>J. SERVO</em></div>
+      <div class="ritem"><b>History too thin for forecasts</b><span>Simple pickup rules, shadow period, tight limits, approvals.</span><em>JOINT</em></div>
+      <div class="ritem"><b>Parallel-run differences</b><span>No switch while any difference is unexplained.</span><em>JOINT</em></div>
+      <div class="ritem"><b>AI misreads dialect reviews</b><span>Labelled test; advisory status; person confirms all.</span><em>J. SERVO</em></div>
+      <div class="ritem"><b>Staff stick to paper / old system</b><span>Champions, floor support, weekly figures, sponsor backing.</span><em>TRUST GATE</em></div>
+      <div class="ritem"><b>Internet / power loss · lock vendor won't open interface · rules change</b><span>Offline queues, 2nd line, UPS · vendor console fallback · rules as dated settings.</span><em>MIXED</em></div>
+    </div>
+    <div class="rcol a" style="--acc:var(--pms)"><b>Low likelihood</b>
+      <div class="ritem"><b>Automatic band publishes a poor rate</b><span>Narrow band, floor/ceiling, reported same morning, withdrawable at once.</span><em>JOINT</em></div>
+      <div class="ritem"><b>Security incident with guest data</b><span>Encryption, least privilege, monitoring, pen test, rehearsed 72-h breach procedure.</span><em>JOINT</em></div>
+      <div class="ritem"><b>A key person leaves (either side)</b><span>Named deputies, decisions on record, docs kept current.</span><em>JOINT</em></div>
+      <div class="callout warn" style="margin-top:auto;padding:12px"><span class="tag">Note</span><p style="font-size:14px">4 of the risks are <b>owned by us</b>. The highest one, ministry registration, is ours.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     34 · OUR CHECKLIST (interactive)
+     ============================================================ -->
+<section class="slide" data-title="What we must provide" data-section="G · Our side">
+  <div class="top"><div><div class="kicker a">G · Our side</div><h2 class="a">What Trust Gate must provide: our checklist</h2></div><div class="sheet a">Sheet 26 · click to tick</div></div>
+  <div class="body">
+    <div class="check a" id="checklist">
+      <div class="ck"><i>✓</i><span><b>Executive sponsor</b> and a day-to-day lead, named in week 1</span></div>
+      <div class="ck"><i>✓</i><span><b>Report / export access</b> to the current PMS + 12–24 months of history</span></div>
+      <div class="ck"><i>✓</i><span><b>Named access to each OTA extranet</b> + OTA contracts (commission, parity, payment terms)</span></div>
+      <div class="ck"><i>✓</i><span><b>B2B contracts</b>: allotments, release days, net rates</span></div>
+      <div class="ck"><i>✓</i><span><b>Fatoora portal access</b>; we generate each one-time code</span></div>
+      <div class="ck"><i>✓</i><span><b>Applications to MoT (NTMP) &amp; MOI (Shomoos)</b> in the hotel's name, with their technical file</span></div>
+      <div class="ck"><i>✓</i><span><b>Hardware inventory</b>: lock make &amp; model, scanners, printers, terminals, network</span></div>
+      <div class="ck"><i>✓</i><span><b>Chart of accounts</b> + contacts for accountant, tax adviser, legal counsel</span></div>
+      <div class="ck"><i>✓</i><span><b>Roster rules, pay rules</b> and the recognition rewards policy</span></div>
+      <div class="ck"><i>✓</i><span><b>Brand files</b>: logo, colours, typefaces</span></div>
+      <div class="ck"><i>✓</i><span><b>Staff time</b> for interviews, user acceptance and training</span></div>
+      <div class="ck"><i>✓</i><span><b>Two closed month-ends</b> of ledger entries + <b>two past pay cycles</b> for replay checks</span></div>
+      <div class="ck"><i>✓</i><span><b>Review drafts &amp; prototypes within 2 working days</b></span></div>
+      <div class="ck"><i>✓</i><span><b>Contract &amp; pay third-party services</b> in our own name (channel manager, gateway, market data, AI, WhatsApp)</span></div>
+    </div>
+    <div class="g2">
+      <div class="card bd-bad a"><h3 class="c-bad">Not included in the proposal</h3>
+        <div class="g2" style="gap:6px 18px"><ul class="list x"><li>Hardware, cabling, network works</li><li>Third-party subscriptions &amp; usage</li><li>Hosting from year 2</li><li>Support beyond 3 months</li><li>Legal, tax &amp; regulatory advice</li></ul>
+        <ul class="list x"><li>Statutory filings (they prepare, we submit)</li><li>Native guest mobile app; full loyalty</li><li>Spa, events &amp; banqueting modules</li><li>Rollout to a second property</li><li>Public website beyond booking engine</li></ul></div></div>
+      <div class="col">
+        <div class="callout ok a"><span class="tag">Accounts stay ours</span><p>Every third-party account is opened in Trust Gate's name, with J. Servo given named access. The only exception is the first-year server they rent.</p></div>
+        <div class="card flat a" style="padding:14px 18px"><div class="row" style="justify-content:space-between;align-items:center"><b>Checklist progress</b><span id="ck-count" class="c-ok" style="font-weight:700">0 / 14</span></div><div class="meter" style="margin:10px 0 0"><i id="ck-bar" style="width:0;transition:width .3s;background:var(--ok)"></i></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     35 · QUESTIONS FOR THE MEETING
+     ============================================================ -->
+<section class="slide" data-title="Questions to raise in the meeting" data-section="G · Our side">
+  <div class="top"><div><div class="kicker a">G · Our side</div><h2 class="a">Questions to settle in the meeting</h2></div><div class="sheet a">Our points to clarify</div></div>
+  <div class="body">
+    <div class="qs">
+      <div class="qq a"><div class="qn">1</div><div><b>Commercial offer &amp; next steps</b><span>Our copy stops at page 32. Sheets 29 (fee, payment terms) and 30 (next steps) are needed.</span></div></div>
+      <div class="qq a"><div class="qn">2</div><div><b>Total cost of ownership</b><span>Estimated yearly cost of the third-party services we pay: channel manager, gateway, market data, AI, WhatsApp.</span></div></div>
+      <div class="qq a"><div class="qn">3</div><div><b>Year 2 onwards</b><span>Price of hosting and support after the first year / first 3 months. Is there an SLA with penalties?</span></div></div>
+      <div class="qq a"><div class="qn">4</div><div><b>If the ministries refuse an in-house link</b><span>Cost and lead time of the registered linking provider for NTMP. Effect on the week-9 cutover.</span></div></div>
+      <div class="qq a"><div class="qn">5</div><div><b>Warranty on defects</b><span>After final acceptance, how long are bugs fixed free of charge? What response times?</span></div></div>
+      <div class="qq a"><div class="qn">6</div><div><b>Is 12 weeks realistic?</b><span>They rate schedule slip as HIGH. What gets cut or moved first if it slips? Any fee effect?</span></div></div>
+      <div class="qq a"><div class="qn">7</div><div><b>Current contracts</b><span>Notice periods for our current PMS and channel manager, to avoid paying twice for too long.</span></div></div>
+      <div class="qq a"><div class="qn">8</div><div><b>IP &amp; licence</b><span>Confirm in the contract: we own the source code and can hire another party to maintain it.</span></div></div>
+      <div class="qq a"><div class="qn">9</div><div><b>Hardware compatibility</b><span>What if our door-lock vendor won't open its interface? Who pays for any replacement?</span></div></div>
+      <div class="qq a"><div class="qn">10</div><div><b>Staff time required</b><span>Hours per department per week; can our team meet the 2-day review turnaround?</span></div></div>
+      <div class="qq a"><div class="qn">11</div><div><b>Out-of-scope modules</b><span>Price and timing for spa, events &amp; banqueting, loyalty, guest app, 2nd property.</span></div></div>
+      <div class="qq a"><div class="qn">12</div><div><b>Peak season</b><span>Kickoff date so week 9 avoids the Jazan Festival peak (late Dec to mid Feb).</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     36 · CLOSING
+     ============================================================ -->
+<section class="slide title-slide" data-title="Summary" data-section="Close">
+  <div class="kicker a">In one page</div>
+  <h1 class="a" style="font-size:62px">Value first, replace later,<br>decide at every gate.</h1>
+  <div class="g4 a" style="margin-top:40px;max-width:1400px">
+    <div class="card bd-ai"><div class="num">W1–5</div><p>Revenue &amp; reputation engine on our <b>current PMS</b>. Judge them on results.</p></div>
+    <div class="card bd-pms"><div class="num">W2–8</div><p>PMS core, channel manager, ZATCA, ministry links built &amp; proven <b>on staging</b>.</p></div>
+    <div class="card bd-crm"><div class="num">W9</div><p>Front-office <b>cutover night</b>: rehearsed 3×, reversible for 72 h.</p></div>
+    <div class="card bd-erp"><div class="num">W10–12</div><p>CRM, outlets, purchasing, ledger, payroll. <b>Full handover</b> of code, data &amp; accounts.</p></div>
+  </div>
+  <p class="lead a" style="margin-top:36px">Press <b>O</b> for the slide overview · <b>F</b> for full screen · <b>?</b> for shortcuts</p>
+</section>
+
+</main>
+
+<div id="hud">
+  <button id="b-prev" title="Previous (←)">←</button>
+  <span class="cnt" id="counter">1 / 1</span>
+  <button id="b-next" title="Next (→)">→</button>
+  <button id="b-ov" title="Overview (O)">Overview</button>
+  <button id="b-fs" title="Full screen (F)">⛶</button>
+</div>
+
+<div id="overview"><h2>All slides <small>Click a slide · Esc to close</small></h2><div id="ov-grid"></div></div>
+<div id="help"><h3>Keyboard shortcuts</h3>
+  <div><span>Next / previous</span><span><kbd>→</kbd> <kbd>Space</kbd> / <kbd>←</kbd></span></div>
+  <div><span>First / last</span><span><kbd>Home</kbd> / <kbd>End</kbd></span></div>
+  <div><span>Overview</span><kbd>O</kbd></div>
+  <div><span>Full screen</span><kbd>F</kbd></div>
+  <div><span>Print / save as PDF</span><kbd>Ctrl + P</kbd></div>
+  <div><span>Close</span><kbd>Esc</kbd></div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
