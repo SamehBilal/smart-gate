@@ -508,7 +508,7 @@
   /* ================= edit mode ================= */
   // Text: click any label to retype it. Layout: drag absolutely-placed pieces. Alt+click hides an item.
   // Everything is stored in this browser (localStorage) per slide and element index.
-  const EKEY = "coralya-deck-edits-v2";
+  const EKEY = "coralya-deck-edits-v3";
   let edits = {};
   try { edits = JSON.parse(localStorage.getItem(EKEY) || "{}"); } catch (_) {}
   let editing = false, editingEl = null;
