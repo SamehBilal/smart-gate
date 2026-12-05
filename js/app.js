@@ -207,9 +207,11 @@
     function countMarks() {
       if (!cnt) return;
       const v = Object.values(marks), d = v.filter((x) => x === "discuss").length, c = v.filter((x) => x === "cut").length;
-      cnt.textContent = d || c ? `${d} to discuss · ${c} out of scope` : "0 marked";
+      const ar = window.LANG === "ar";
+      cnt.textContent = d || c ? (ar ? `${d} للنقاش · ${c} خارج النطاق` : `${d} to discuss · ${c} out of scope`) : (ar ? "لا شيء محدد" : "0 marked");
     }
     tabs.innerHTML = FLOWS.map((f, k) => `<button data-k="${k}">${icon(f.icon)}${f.name}</button>`).join("");
+    if (window.translateTree) window.translateTree(tabs);
     tabs.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; e.stopPropagation(); show(+b.dataset.k); });
 
     function card(id, side, [key, label, ic, c]) {
@@ -224,6 +226,7 @@
         `<div class="fcol"><div class="fh" style="--acc:var(--pms)">${icon("file")}${f.lh}</div>${f.L.map((x) => card(x[0], "l", x)).join("")}</div>` +
         `<div class="fcol"><div class="fh" style="--acc:var(--ai)">${icon("cpu")}Platform does</div>${f.links.map(([a, b, t, via], j) => `<div class="hc ${marks[k + ":" + j] || ""}" data-h="${j}" style="--acc:${col(TYPE[t][0])}"><span>${via}</span><em>${TYPE[t][1]}</em></div>`).join("")}</div>` +
         `<div class="fcol"><div class="fh" style="--acc:var(--ok)">${icon("db")}${f.rh}</div>${f.R.map((x) => card(x[0], "r", x)).join("")}</div>`;
+      if (window.translateTree) window.translateTree(fm);
       requestAnimationFrame(draw);
     }
     function draw() {
@@ -239,7 +242,8 @@
         if (!l || !h || !r) return;
         const c = col(TYPE[t][0]);
         const cut = marks[at + ":" + j] === "cut" ? " class=\"cut\"" : "";
-        html += `<path data-j="${j}"${cut} style="--acc:${c}" d="${curve(P(l, "r"), P(h, "l"))}"/><path data-j="${j}"${cut} style="--acc:${c}" d="${curve(P(h, "r"), P(r, "l"))}"/>`;
+        const [O, I] = document.documentElement.dir === "rtl" ? ["l", "r"] : ["r", "l"]; // out / in edge: mirrored in Arabic
+        html += `<path data-j="${j}"${cut} style="--acc:${c}" d="${curve(P(l, O), P(h, I))}"/><path data-j="${j}"${cut} style="--acc:${c}" d="${curve(P(h, O), P(r, I))}"/>`;
       });
       svg.setAttribute("viewBox", `0 0 ${fm.offsetWidth} ${fm.offsetHeight}`);
       svg.innerHTML = html;
@@ -331,6 +335,8 @@
     else if (k === "o" || k === "O") openOverview();
     else if (k === "f" || k === "F") toggleFs();
     else if (k === "e" || k === "E") setEditing(!editing);
+    else if (k === "l" || k === "L") toggleLang();
+    else if (k === "t" || k === "T") toggleTheme();
     else if (k === "?" || k === "h" || k === "H") help.classList.toggle("open");
   });
 
@@ -348,6 +354,18 @@
   document.getElementById("b-ov").onclick = openOverview;
   document.getElementById("b-fs").onclick = toggleFs;
   document.getElementById("b-edit").onclick = () => setEditing(!editing);
+  document.getElementById("b-lang").onclick = toggleLang;
+  document.getElementById("b-theme").onclick = toggleTheme;
+  function toggleLang() { if (window.setPref) window.setPref("lang", window.LANG === "ar" ? "en" : "ar"); }
+  function toggleTheme() {
+    if (!window.setPref) return;
+    window.setPref("theme", window.THEME === "light" ? "dark" : "light");
+    themeLabel();
+    window.dispatchEvent(new Event("resize"));
+  }
+  function themeLabel() { document.getElementById("b-theme").textContent = window.THEME === "light" ? "☾" : "☀"; }
+  themeLabel();
+  document.getElementById("b-lang").textContent = window.LANG === "ar" ? "English" : "عربي";
 
   function toggleFs() {
     if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
@@ -508,7 +526,7 @@
   /* ================= edit mode ================= */
   // Text: click any label to retype it. Layout: drag absolutely-placed pieces. Alt+click hides an item.
   // Everything is stored in this browser (localStorage) per slide and element index.
-  const EKEY = "coralya-deck-edits-v3";
+  const EKEY = "coralya-deck-edits-v3" + (window.LANG === "ar" ? "-ar" : "");
   let edits = {};
   try { edits = JSON.parse(localStorage.getItem(EKEY) || "{}"); } catch (_) {}
   let editing = false, editingEl = null;

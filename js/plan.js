@@ -11,6 +11,10 @@
   const gcol = (r) => `var(--${D.GROUPS[r.group][1]})`;
   const pad = (n) => String(n).padStart(2, "0");
   const phase = (p) => D.PHASES.find((x) => x.p === p);
+  const T = window.T || ((x) => x);
+  const AR = window.LANG === "ar";
+  const L = (en, ar) => (AR ? ar : en);
+  const ARW = AR ? "←" : "→";
   const pb = (p) => `<em class="pb" style="--pc:${PCOL[p]}">P${p}</em>`;
 
   // screen id → { s: screen, r: owning role }
@@ -48,7 +52,7 @@
         const S = D.SYSTEMS[sy], sc = SCR[sid];
         return (i ? `<div class="jarr"></div>` : "") +
           `<div class="jstp" data-s="${sid}"><em>${i + 1}</em><div class="ji"><i data-i="${ic}"></i></div><b>${t}</b>` +
-          `<span class="sy" style="--sc:var(--${S[1]})">${S[0]}</span><small>→ ${sc ? sc.s.n : sid}</small></div>`;
+          `<span class="sy" style="--sc:var(--${S[1]})">${S[0]}</span><small>${ARW} ${T(sc ? sc.s.n : sid)}</small></div>`;
       }).join("");
       const own = r.screens.map((s) => {
         const dv = D.DEVICES[s.d];
@@ -56,7 +60,7 @@
       }).join("");
       const sh = shared.map((id) => {
         const { s, r: o } = SCR[id], dv = D.DEVICES[s.d];
-        return `<div class="scr shared" data-s="${id}" data-goto="${o.id}">${mock(s)}<div class="scr-t"><b>${s.n}</b>${pb(s.p)}</div><small><i data-i="link"></i>Shared · ${o.name}</small></div>`;
+        return `<div class="scr shared" data-s="${id}" data-goto="${o.id}">${mock(s)}<div class="scr-t"><b>${s.n}</b>${pb(s.p)}</div><small><i data-i="link"></i>${L("Shared", "مشتركة")} · ${T(o.name)}</small></div>`;
       }).join("");
 
       const sec = document.createElement("section");
@@ -66,16 +70,17 @@
       sec.dataset.role = r.id;
       sec.style.setProperty("--acc", gcol(r));
       sec.innerHTML = `
-  <div class="topline"><span>Journey ${pad(k + 1)} / ${pad(D.ROLES.length)} · ${D.GROUPS[r.group][0]}</span><span>Live from Phase ${r.p} · ${ph.weeks}</span></div>
+  <div class="topline"><span>${L("Journey", "الرحلة")} ${pad(k + 1)} / ${pad(D.ROLES.length)} · ${T(D.GROUPS[r.group][0])}</span><span>${L("Live from Phase", "تعمل من المرحلة")} ${r.p} · ${T(ph.weeks)}</span></div>
   <div class="rhead a">
     <div class="rbig"><i data-i="${r.icon}"></i></div>
     <div class="rtitle"><div class="kicker">${D.GROUPS[r.group][0]}</div><h2>${r.name} <span class="o">${r.tag}</span></h2></div>
-    <div class="rpills"><span class="pl"><i data-i="${D.DEVICES[r.screens[0].d][1]}"></i>${r.dev}</span>${sys.map((s) => `<span class="pl sysp" style="--sc:var(--${D.SYSTEMS[s][1]})">${D.SYSTEMS[s][0]}</span>`).join("")}<span class="pl o" style="--pc:${PCOL[r.p]}">Phase ${r.p}</span></div>
+    <div class="rpills"><span class="pl"><i data-i="${D.DEVICES[r.screens[0].d][1]}"></i>${r.dev}</span>${sys.map((s) => `<span class="pl sysp" style="--sc:var(--${D.SYSTEMS[s][1]})">${D.SYSTEMS[s][0]}</span>`).join("")}<span class="pl o" style="--pc:${PCOL[r.p]}">${L("Phase", "المرحلة")} ${r.p}</span></div>
   </div>
-  <div class="jcap a"><span>Journey · ${r.steps.length} steps</span><i></i><span>hover a step to see its screen</span></div>
+  <div class="jcap a"><span>${L(`Journey · ${r.steps.length} steps`, `الرحلة · ${r.steps.length} خطوات`)}</span><i></i><span>${L("hover a step to see its screen", "مرّر على خطوة لترى شاشتها")}</span></div>
   <div class="jr a">${steps}</div>
-  <div class="jcap a"><span>Screens needed · ${r.screens.length}${shared.length ? ` + ${shared.length} shared` : ""}</span><i></i></div>
+  <div class="jcap a"><span>${L("Screens needed", "الشاشات المطلوبة")} · ${r.screens.length}${shared.length ? ` + ${shared.length} ${L("shared", "مشتركة")}` : ""}</span><i></i></div>
   <div class="scr-row a" style="--cols:${Math.max(4, r.screens.length + shared.length)}">${own}${sh}</div>`;
+      window.translateTree && window.translateTree(sec);
       frag.appendChild(sec);
     });
     slot.replaceWith(frag);
@@ -145,11 +150,11 @@
     }).join("");
     // stacked bar by phase
     const bar = $("inv-bar");
-    if (bar) bar.innerHTML = [1, 2, 3].map((p) => `<div style="flex:${COUNTS["p" + p]};--pc:${PCOL[p]}"><b>${COUNTS["p" + p]}</b><span>Phase ${p} · ${phase(p).name}</span></div>`).join("");
+    if (bar) bar.innerHTML = [1, 2, 3].map((p) => `<div style="flex:${COUNTS["p" + p]};--pc:${PCOL[p]}"><b>${COUNTS["p" + p]}</b><span>${L("Phase", "المرحلة")} ${p} · ${T(phase(p).name)}</span></div>`).join("");
     inv.querySelectorAll(".ich").forEach((x) => x.addEventListener("click", () => goRole(x.dataset.role)));
     const flt = $("inv-filter");
     if (flt) {
-      flt.innerHTML = [["all", "All"], ["1", "Phase 1"], ["2", "Phase 2"], ["3", "Phase 3"]].map(([v, t]) => `<button data-v="${v}"${v === "all" ? ' class="on"' : ""}>${t}</button>`).join("");
+      flt.innerHTML = [["all", L("All", "الكل")], ["1", L("Phase 1", "المرحلة 1")], ["2", L("Phase 2", "المرحلة 2")], ["3", L("Phase 3", "المرحلة 3")]].map(([v, t]) => `<button data-v="${v}"${v === "all" ? ' class="on"' : ""}>${t}</button>`).join("");
       flt.addEventListener("click", (e) => {
         const b = e.target.closest("button"); if (!b || editing()) return;
         e.stopPropagation();
@@ -169,10 +174,10 @@
       cum += n;
       const later = ph.p === 4;
       return `<div class="phc${later ? " later" : ""}" style="--pc:${PCOL[ph.p]}">
-        <div class="phh"><em>${later ? "Next" : "Phase " + ph.p}</em><b>${ph.name}</b><small>${ph.weeks}</small></div>
-        <div class="phn">${later ? `<b>+</b><span>after handover</span>` : `<b>+${n}</b><span>screens · ${cum} of ${ALL.length} live</span>`}</div>
+        <div class="phh"><em>${later ? L("Next", "التالي") : L("Phase ", "المرحلة ") + ph.p}</em><b>${ph.name}</b><small>${ph.weeks}</small></div>
+        <div class="phn">${later ? `<b>+</b><span>${L("after handover", "بعد التسليم")}</span>` : `<b>+${n}</b><span>${L(`screens · ${cum} of ${ALL.length} live`, `شاشة · ${cum} من ${ALL.length} تعمل`)}</span>`}</div>
         <div class="phbar"><i style="width:${later ? 100 : (cum / ALL.length) * 100}%"></i></div>
-        <div class="phr">${rs.map((r) => `<span class="pl" data-role="${r.id}"><i data-i="${r.icon}"></i>${r.name}</span>`).join("") || `<span class="pl dimp">New modules</span>`}</div>
+        <div class="phr">${rs.map((r) => `<span class="pl" data-role="${r.id}"><i data-i="${r.icon}"></i>${r.name}</span>`).join("") || `<span class="pl dimp">${L("New modules", "وحدات جديدة")}</span>`}</div>
         <div class="phg">${ph.goals.map((g) => `<div><i data-i="${later ? "plus" : "check"}"></i><span>${g}</span></div>`).join("")}</div>
         <div class="phgate"><i data-i="flag"></i><span>${ph.gate}</span></div>
       </div>`;
@@ -200,4 +205,7 @@
     const first = $("first");
     if (first) first.innerHTML = D.FIRST.map(([w, t, ic]) => `<div class="fs"><div class="fsd"><i data-i="${ic}"></i></div><div><em>${w}</em><b>${t}</b></div></div>`).join("");
   }
+
+  /* ---------- Arabic: translate every remaining exact-match string ---------- */
+  if (window.translateTree) window.translateTree(document.body);
 })();

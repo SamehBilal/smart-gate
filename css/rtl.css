@@ -1,0 +1,39 @@
+/* ==========================================================
+   Arabic / right-to-left. html[dir="rtl"].
+   Most layout is flex/grid and mirrors by itself; this file
+   fixes fonts, arrows and the few left/right placements.
+   ========================================================== */
+html[dir="rtl"] {
+  --font: "Segoe UI", Tahoma, "Noto Sans Arabic", "Geeza Pro", "Arial", system-ui, sans-serif;
+}
+[dir="rtl"] body, [dir="rtl"] button, [dir="rtl"] .sheet { font-family: var(--font); }
+/* Arabic letters must not be spaced apart or uppercased */
+[dir="rtl"] *, [dir="rtl"] *::before, [dir="rtl"] *::after { letter-spacing: 0 !important; }
+[dir="rtl"] h1 { line-height: 1.12; }
+[dir="rtl"] h2 { line-height: 1.15; }
+[dir="rtl"] .rtitle h2 { font-size: 46px; }
+[dir="rtl"] .kicker { font-size: 15px; }
+[dir="rtl"] .topline { font-size: 14px; }
+
+/* placements */
+[dir="rtl"] .title-slide { padding-left: 88px; padding-right: 110px; }
+[dir="rtl"] .hero-number { right: auto; left: 88px; }
+[dir="rtl"] .footer-note { left: auto; right: 110px; }
+[dir="rtl"] .tstats div { border-left: 0; padding-left: 0; border-right: 2px solid rgba(249,129,46,.5); padding-right: 20px; }
+[dir="rtl"] .brl { border-left: 0; border-right: 3px solid var(--acc); }
+[dir="rtl"] .ich { border-left: 1px solid var(--line); border-right: 3px solid var(--pc); padding: 5px 9px 5px 9px; }
+[dir="rtl"] .first::before { left: auto; right: 21px; }
+[dir="rtl"] .cr:hover { transform: translateX(-4px); }
+[dir="rtl"] .jstp > em { right: auto; left: 14px; }
+[dir="rtl"] .tile .ic em { right: auto; left: -10px; }
+
+/* arrows point the reading way */
+[dir="rtl"] .jarr, [dir="rtl"] .pipe .cn { transform: scaleX(-1); }
+
+/* flow map mirrors: sources on the right, results on the left (curves follow in app.js) */
+[dir="rtl"] .fm .fc { border-left: 1.5px solid var(--line); border-right: 5px solid var(--acc); }
+[dir="rtl"] .fm .fc.on { border-color: var(--acc); }
+[dir="rtl"] .fm .hc { padding: 7px 12px 7px 10px; }
+
+/* keep the slide counter and number badges in Western order */
+[dir="rtl"] #hud .cnt, [dir="rtl"] .pb { direction: ltr; unicode-bidi: isolate; }

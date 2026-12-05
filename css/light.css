@@ -1,0 +1,102 @@
+/* ==========================================================
+   Light theme: same layout, warm paper background, deeper accents
+   so every colour keeps its contrast on white. html[data-theme="light"].
+   ========================================================== */
+html[data-theme="light"] {
+  --o: #e2690f;
+  --o2: #c95a08;
+  --bg: #f6f4ef;
+  --bg2: #ffffff;
+  --panel: #ffffff;
+  --panel2: #f0ede6;
+  --line: rgba(20,20,26,.11);
+  --text: #16161a;
+  --muted: #62626b;
+  --dim: #a3a3ab;
+
+  --pms: #e2690f;
+  --crm: #2a66d6;
+  --erp: #178a57;
+  --ai:  #7444d4;
+  --ok:  #178a57;
+  --warn:#b67d00;
+  --bad: #d13f3f;
+
+  --glass: linear-gradient(145deg, rgba(255,255,255,.98), rgba(255,255,255,.82));
+}
+html[data-theme="light"], html[data-theme="light"] body { background: #e9e6df; }
+
+[data-theme="light"] .slide {
+  background:
+    radial-gradient(circle at 80% 10%, rgba(226,105,15,.10), transparent 30%),
+    radial-gradient(circle at 10% 90%, rgba(226,105,15,.05), transparent 30%),
+    var(--bg);
+}
+[data-theme="light"] .slide::before { background: radial-gradient(circle, rgba(226,105,15,.07), transparent 65%); }
+[data-theme="light"] .role-slide::after { background: radial-gradient(circle at 8% 12%, color-mix(in srgb, var(--acc) 9%, transparent), transparent 30%); }
+
+/* text that was hard-coded light-on-dark */
+[data-theme="light"] p, [data-theme="light"] .subtitle { color: #45454d; }
+[data-theme="light"] .topline { color: #8a8a92; }
+[data-theme="light"] .footer-note { color: #9a9aa2; }
+[data-theme="light"] .hero-number { color: rgba(226,105,15,.09); }
+[data-theme="light"] .pl { color: #3c3c44; background: #fff; }
+[data-theme="light"] .pl.o { color: var(--o2); background: rgba(226,105,15,.08); }
+[data-theme="light"] .phg span { color: #2c2c33; }
+[data-theme="light"] .invbar span { color: #3c3c44; }
+[data-theme="light"] .ptl b { color: #2c2c33; }
+[data-theme="light"] .jcap span:last-child:not(:first-child) { color: #9a9aa2; }
+[data-theme="light"] .jstp > em { color: #b0b0b8; }
+[data-theme="light"] .ich small { color: #8a8a92; }
+
+/* cards get a soft shadow instead of glow */
+[data-theme="light"] .panel, [data-theme="light"] .cg, [data-theme="light"] .jstp, [data-theme="light"] .scr, [data-theme="light"] .phc,
+[data-theme="light"] .agr, [data-theme="light"] .agbox, [data-theme="light"] .bh, [data-theme="light"] .ivh, [data-theme="light"] .fm .fc {
+  box-shadow: 0 1px 2px rgba(20,20,26,.04), 0 8px 24px rgba(20,20,26,.05);
+}
+[data-theme="light"] .cr, [data-theme="light"] .ich, [data-theme="light"] .brl { background: #fff; }
+[data-theme="light"] .bc { background: rgba(20,20,26,.025); }
+[data-theme="light"] .bc span { color: color-mix(in srgb, var(--acc) 75%, black); }
+[data-theme="light"] .phbar { background: rgba(20,20,26,.08); }
+[data-theme="light"] .agk { border-color: #c4c4cc; }
+[data-theme="light"] .fsd { background: #fff; }
+[data-theme="light"] .tstats div { border-color: rgba(226,105,15,.55); }
+
+/* device mock-ups: light screens with a dark bezel */
+[data-theme="light"] .mk { --mb: #fbfaf8; color: #55555d; border-color: rgba(20,20,26,.12); }
+[data-theme="light"] .mk span { background: rgba(20,20,26,.05); }
+[data-theme="light"] .mk span:first-of-type { color: color-mix(in srgb, var(--acc) 80%, black); }
+[data-theme="light"] .mk-phone, [data-theme="light"] .mk-tab { border-color: #2c2c33; }
+[data-theme="light"] .mk-top u { background: #d0d0d6; }
+[data-theme="light"] .mk-side { background-color: rgba(20,20,26,.04); background-image: repeating-linear-gradient(180deg, rgba(20,20,26,.1) 0 4px, transparent 4px 12px); }
+[data-theme="light"] .mk-desk.portal { --mb: #f4f7fd; }
+[data-theme="light"] .mk-web .mk-hero { background: linear-gradient(120deg, color-mix(in srgb, var(--acc) 45%, white), #f0ede6 75%); }
+[data-theme="light"] .mk-kds { --mb: #1b1b20; }
+[data-theme="light"] .mk-wa { --mb: #efeae2; }
+[data-theme="light"] .mk-wh { background: #1f6f54; color: #fff; }
+[data-theme="light"] .mk-wa span { background: #fff !important; color: #33333a !important; }
+[data-theme="light"] .mk-wa span.me { background: #d9fdd3 !important; color: #1d3b2c !important; }
+
+/* flow map */
+[data-theme="light"] .fm svg.fsv path { opacity: .22; }
+[data-theme="light"] .fm svg.fsv path.on { opacity: 1; }
+[data-theme="light"] .fm-tabs button { color: #4a4a52; }
+[data-theme="light"] .fm-tabs button.on { color: #fff; }
+[data-theme="light"] .fm .hc em { color: #fff; }
+
+/* buttons, pills on accent fills keep dark-on-orange → white-on-orange */
+[data-theme="light"] .btn2.pri, [data-theme="light"] .invf button.on, [data-theme="light"] .agd { color: #fff; }
+[data-theme="light"] .invf button { color: #55555d; }
+[data-theme="light"] .pb { color: #fff; }
+[data-theme="light"] .tile .ic em { color: #fff; }
+
+/* chrome */
+[data-theme="light"] #hud { background: rgba(255,255,255,.88); border-color: rgba(20,20,26,.12); box-shadow: 0 6px 24px rgba(20,20,26,.08); }
+[data-theme="light"] #hud button { color: #4a4a52; }
+[data-theme="light"] #hud button:hover { background: rgba(20,20,26,.06); color: #111; }
+[data-theme="light"] #hud .cnt { color: #8a8a92; }
+[data-theme="light"] #overview { background: rgba(246,244,239,.97); }
+[data-theme="light"] #help { background: #fff; box-shadow: 0 20px 60px rgba(20,20,26,.15); }
+[data-theme="light"] #help div { color: #3c3c44; }
+[data-theme="light"] #editbar { background: rgba(255,255,255,.97); }
+[data-theme="light"] #editbar button.pri { color: #fff; }
