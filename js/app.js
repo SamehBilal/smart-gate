@@ -127,8 +127,8 @@
     const arc = (h1, h2, rad) => { const [x1, y1] = pos(h1, rad), [x2, y2] = pos(h2, rad); const big = ((h2 - h1 + 24) % 24) > 12 ? 1 : 0; return `M${x1} ${y1} A${rad} ${rad} 0 ${big} 1 ${x2} ${y2}`; };
     let svg = `<svg viewBox="0 0 ${S} ${S}" width="${S}" height="${S}">`;
     svg += `<circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="var(--line)" stroke-width="2"/>`;
-    svg += `<path d="${arc(22, 6, R)}" fill="none" stroke="#3b2d7a" stroke-width="26" stroke-linecap="round" opacity=".85"/>`;
-    svg += `<path d="${arc(6, 22, R)}" fill="none" stroke="rgba(242,193,78,.22)" stroke-width="26" stroke-linecap="round"/>`;
+    svg += `<path d="${arc(22, 6, R)}" fill="none" stroke="#2b2b33" stroke-width="26" stroke-linecap="round"/>`;
+    svg += `<path d="${arc(6, 22, R)}" fill="none" stroke="rgba(249,129,46,.22)" stroke-width="26" stroke-linecap="round"/>`;
     for (let h = 0; h < 24; h++) {
       const [x1, y1] = pos(h, R - 26), [x2, y2] = pos(h, R - (h % 6 ? 34 : 44));
       svg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--dim)" stroke-width="${h % 6 ? 1.5 : 3}"/>`;
@@ -199,6 +199,16 @@
     const tabs = document.getElementById("fm-tabs"), fm = document.getElementById("fm");
     if (!tabs || !fm) return;
     let at = 0;
+    // marks: click a step to cycle  normal → discuss → out of scope → normal (saved in this browser)
+    const MKEY = "coralya-flow-marks";
+    let marks = {};
+    try { marks = JSON.parse(localStorage.getItem(MKEY) || "{}"); } catch (_) {}
+    const cnt = document.getElementById("fm-count");
+    function countMarks() {
+      if (!cnt) return;
+      const v = Object.values(marks), d = v.filter((x) => x === "discuss").length, c = v.filter((x) => x === "cut").length;
+      cnt.textContent = d || c ? `${d} to discuss · ${c} out of scope` : "0 marked";
+    }
     tabs.innerHTML = FLOWS.map((f, k) => `<button data-k="${k}">${icon(f.icon)}${f.name}</button>`).join("");
     tabs.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; e.stopPropagation(); show(+b.dataset.k); });
 
@@ -212,7 +222,7 @@
       fm.innerHTML =
         `<svg class="fsv"></svg>` +
         `<div class="fcol"><div class="fh" style="--acc:var(--pms)">${icon("file")}${f.lh}</div>${f.L.map((x) => card(x[0], "l", x)).join("")}</div>` +
-        `<div class="fcol"><div class="fh" style="--acc:var(--ai)">${icon("cpu")}Platform does</div>${f.links.map(([a, b, t, via], j) => `<div class="hc" data-h="${j}" style="--acc:${col(TYPE[t][0])}"><span>${via}</span><em>${TYPE[t][1]}</em></div>`).join("")}</div>` +
+        `<div class="fcol"><div class="fh" style="--acc:var(--ai)">${icon("cpu")}Platform does</div>${f.links.map(([a, b, t, via], j) => `<div class="hc ${marks[k + ":" + j] || ""}" data-h="${j}" style="--acc:${col(TYPE[t][0])}"><span>${via}</span><em>${TYPE[t][1]}</em></div>`).join("")}</div>` +
         `<div class="fcol"><div class="fh" style="--acc:var(--ok)">${icon("db")}${f.rh}</div>${f.R.map((x) => card(x[0], "r", x)).join("")}</div>`;
       requestAnimationFrame(draw);
     }
@@ -228,7 +238,8 @@
         const l = fm.querySelector(`[data-l="${a}"]`), h = fm.querySelector(`[data-h="${j}"]`), r = fm.querySelector(`[data-r="${b}"]`);
         if (!l || !h || !r) return;
         const c = col(TYPE[t][0]);
-        html += `<path data-j="${j}" style="--acc:${c}" d="${curve(P(l, "r"), P(h, "l"))}"/><path data-j="${j}" style="--acc:${c}" d="${curve(P(h, "r"), P(r, "l"))}"/>`;
+        const cut = marks[at + ":" + j] === "cut" ? " class=\"cut\"" : "";
+        html += `<path data-j="${j}"${cut} style="--acc:${c}" d="${curve(P(l, "r"), P(h, "l"))}"/><path data-j="${j}"${cut} style="--acc:${c}" d="${curve(P(h, "r"), P(r, "l"))}"/>`;
       });
       svg.setAttribute("viewBox", `0 0 ${fm.offsetWidth} ${fm.offsetHeight}`);
       svg.innerHTML = html;
@@ -252,6 +263,17 @@
       hi(js);
     });
     fm.addEventListener("mouseleave", () => hi([]));
+    fm.addEventListener("click", (e) => {
+      const h = e.target.closest(".hc");
+      if (!h || editing) return;
+      e.stopPropagation();
+      const key = at + ":" + h.dataset.h, next = { "": "discuss", discuss: "cut", cut: "" }[marks[key] || ""];
+      if (next) marks[key] = next; else delete marks[key];
+      try { localStorage.setItem(MKEY, JSON.stringify(marks)); } catch (_) {}
+      h.classList.remove("discuss", "cut"); if (next) h.classList.add(next);
+      countMarks(); draw(); hi([]);
+    });
+    countMarks();
     window.addEventListener("resize", () => requestAnimationFrame(draw));
     onEnter(slideOf(fm), () => setTimeout(draw, 60));
     show(0);
@@ -486,7 +508,7 @@
   /* ================= edit mode ================= */
   // Text: click any label to retype it. Layout: drag absolutely-placed pieces. Alt+click hides an item.
   // Everything is stored in this browser (localStorage) per slide and element index.
-  const EKEY = "coralya-deck-edits";
+  const EKEY = "coralya-deck-edits-v2";
   let edits = {};
   try { edits = JSON.parse(localStorage.getItem(EKEY) || "{}"); } catch (_) {}
   let editing = false, editingEl = null;

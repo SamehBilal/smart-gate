@@ -1,0 +1,167 @@
+/* ==========================================================
+   Theme: black editorial + orange accent (matches the
+   "Website Proposal" deck style). Loaded last; overrides only.
+   ========================================================== */
+:root {
+  --o: #F9812E;
+  --o2: #ff9b52;
+  --bg: #0b0b0d;
+  --bg2: #111114;
+  --panel: #1d1d22;
+  --panel2: #26262c;
+  --line: rgba(255,255,255,.1);
+  --text: #f7f5f1;
+  --muted: #a5a5ad;
+  --dim: #5c5c64;
+
+  --pms: #F9812E;   /* build / PMS: the brand orange */
+  --crm: #71a7ff;   /* blue  */
+  --erp: #64d9a0;   /* green */
+  --ai:  #c9a7ff;   /* lilac */
+  --ok:  #64d9a0;
+  --warn:#ffc857;
+  --bad: #ff6b6b;
+
+  --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --glass: linear-gradient(145deg, rgba(255,255,255,.07), rgba(255,255,255,.025));
+}
+
+html, body { background: var(--bg); }
+body { font-family: var(--font); }
+
+.slide {
+  padding: 78px 88px 76px;
+  border-radius: 0;
+  background:
+    radial-gradient(circle at 80% 10%, rgba(249,129,46,.14), transparent 28%),
+    radial-gradient(circle at 10% 90%, rgba(249,129,46,.06), transparent 30%),
+    var(--bg);
+}
+.slide::before {
+  content: ""; position: absolute; width: 880px; height: 880px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(249,129,46,.08), transparent 65%);
+  top: -480px; right: -240px; pointer-events: none;
+}
+
+/* ---------- type ---------- */
+h1 { font-size: 116px; line-height: .92; letter-spacing: -.065em; font-weight: 800; }
+h2 { font-size: 62px; line-height: .98; letter-spacing: -.05em; font-weight: 800; }
+h3 { letter-spacing: -.02em; }
+.o { color: var(--o); }
+.kicker { color: var(--o); font-size: 13.5px; letter-spacing: .18em; font-weight: 700; margin-bottom: 16px; }
+p, .slab .si div, .sev div span { color: #c7c7cc; }
+.subtitle { font-size: 27px; color: #c7c7cb; max-width: 980px; line-height: 1.5; margin-top: 28px; }
+.top { margin-bottom: 24px; align-items: flex-end; }
+
+.topline { position: absolute; left: 88px; right: 88px; top: 28px; display: flex; justify-content: space-between;
+  color: #66666d; font-size: 13px; letter-spacing: .13em; text-transform: uppercase; z-index: 3; }
+.hero-number { position: absolute; right: 88px; bottom: 70px; font-size: 390px; line-height: .7; color: rgba(249,129,46,.08);
+  font-weight: 900; letter-spacing: -.08em; user-select: none; pointer-events: none; }
+.footer-note { position: absolute; bottom: 44px; left: 110px; color: #555; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; }
+.title-slide { padding-left: 110px; }
+
+/* pills like the website deck */
+.pl { display: inline-flex; align-items: center; gap: 8px; padding: 10px 15px; border: 1px solid var(--line); border-radius: 999px;
+  color: #c7c7cc; font-size: 14.5px; font-weight: 600; margin: 4px; background: rgba(255,255,255,.02); white-space: nowrap; }
+.pl .i { font-size: 17px; }
+.pl.o { border-color: rgba(249,129,46,.4); color: var(--o2); background: rgba(249,129,46,.07); }
+.sheet { font-family: var(--font); border-radius: 999px; padding: 8px 14px; color: #8a8a92; }
+
+/* ---------- glass cards ---------- */
+.panel, .badge, .kpi, .qt, .ick, .nstep, .gk .chk, .fm .fc, .ov { background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(14px); }
+.panel { border-radius: 22px; }
+.panel.hi, .kpi.hi, .qt.hi, .nstep.on { border-color: rgba(249,129,46,.55); box-shadow: 0 0 50px rgba(249,129,46,.08); }
+.kpi { border-radius: 18px; padding: 18px 20px; }
+.kpi span { color: var(--muted); }
+.kpi i { color: var(--ok); }
+.kn.panel { padding: 26px 18px; }
+.kn b { letter-spacing: -.05em; }
+
+.tile .ic { border-radius: 22px; background: color-mix(in srgb, var(--acc) 12%, transparent); border: 1px solid color-mix(in srgb, var(--acc) 35%, transparent); }
+.pipe .cn { background: repeating-linear-gradient(90deg, rgba(249,129,46,.55) 0 8px, transparent 8px 14px); background-size: 14px 3px; }
+.pipe .cn::after { border-left-color: rgba(249,129,46,.7); }
+
+.pin .pc, .dpin .pc { background: #141418; }
+.pin b { background: rgba(11,11,13,.8); }
+.pin.row { background: #141418; }
+.orbit .ring-e { stroke: rgba(255,255,255,.12); }
+
+/* charts */
+.hb .r .tr { background: rgba(255,255,255,.06); }
+.wf { border-bottom-color: rgba(255,255,255,.12); }
+.wfl div .i { color: var(--o); }
+.road .wk { border-bottom-color: var(--line); }
+.road .gd { background: var(--o); }
+.road .gx { background: repeating-linear-gradient(180deg, var(--o) 0 6px, transparent 6px 12px); }
+.road .rb { color: #111; }
+.rmx .cell { border-radius: 18px; }
+.rdot { color: #111; }
+
+/* plan gates */
+.gate { padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+.gate em { font-style: normal; font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--o); font-weight: 700; }
+.gate b { font-size: 22px; letter-spacing: -.02em; }
+.gate span { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 15px; }
+.gate span .i { color: var(--o); }
+
+/* cutover night */
+.nstep { border-radius: 18px; }
+.nstep .tm { color: var(--o); font-family: var(--font); letter-spacing: -.02em; }
+.nstep .ni { font-size: 42px; color: var(--o); margin: 10px 0 6px; }
+.nstep.on { background: rgba(249,129,46,.1); }
+.night-bar { background: rgba(255,255,255,.06); }
+.night-bar i { background: linear-gradient(90deg, rgba(249,129,46,.35), var(--o)); box-shadow: 0 0 12px rgba(249,129,46,.6); }
+
+/* checklist + questions */
+.ick { border-radius: 18px; }
+.ick.on { border-color: var(--o); background: rgba(249,129,46,.08); }
+.ick.on::after { background-color: var(--o); border-color: var(--o); }
+.qt { border-radius: 18px; padding: 14px 16px; }
+.qt .ic { color: var(--o); background: rgba(249,129,46,.12); }
+.qt .ic em { background: var(--o); color: #111; }
+.qt b { font-size: 17px; }
+
+/* flow map */
+.fm-tabs button { border-radius: 999px; background: var(--glass); }
+.fm-tabs button.on { background: var(--o); border-color: var(--o); color: #111; }
+.fm .fc { border-radius: 14px; }
+.fm .hc { cursor: pointer; user-select: none; }
+.fm .hc.discuss { border-color: var(--warn); box-shadow: 0 0 0 3px rgba(255,200,87,.15); }
+.fm .hc.discuss span::before { content: "⚑ "; color: var(--warn); }
+.fm .hc.cut { opacity: .45; border-style: dashed; }
+.fm .hc.cut span { text-decoration: line-through; }
+.fm .hc.cut em { background: var(--dim); }
+.fm svg.fsv path.cut { stroke: var(--dim); stroke-dasharray: 3 6; }
+.fm-note { display: flex; justify-content: center; flex-wrap: wrap; }
+.fm-note .pl { font-size: 13px; padding: 7px 12px; }
+
+/* buttons */
+.btn2 { border-radius: 999px; background: var(--glass); }
+.btn2.pri { background: var(--o); border-color: var(--o); color: #111; }
+
+/* gantt / misc leftovers */
+.gantt { background: var(--bg2); }
+.gantt .gh { background: #17171b; }
+
+/* ---------- chrome ---------- */
+#progress { background: var(--o); height: 3px; box-shadow: 0 0 12px rgba(249,129,46,.6); }
+#secname { display: none; }
+#hud { left: 50%; right: auto; bottom: 18px; transform: translateX(-50%); opacity: .55; gap: 6px; padding: 7px; border: 1px solid rgba(255,255,255,.12);
+  border-radius: 999px; background: rgba(12,12,14,.8); backdrop-filter: blur(15px); }
+#hud:hover, body.editing #hud { opacity: 1; }
+#hud button { background: transparent; border: 0; color: #aaa; border-radius: 999px; padding: 8px 13px; }
+#hud button:hover { background: rgba(255,255,255,.08); color: #fff; }
+#hud .cnt { font-family: var(--font); color: #777; min-width: 64px; text-align: center; }
+#overview { background: rgba(11,11,13,.97); }
+.ov:hover { border-color: var(--o); }
+.ov.cur { border-color: var(--o); }
+.ov .on { color: var(--o); font-family: var(--font); }
+#help { background: #17171b; border-radius: 18px; }
+
+#editbar { background: rgba(17,17,20,.96); border-color: var(--o); }
+#editbar b { color: var(--o); }
+#editbar button { border-radius: 999px; }
+#editbar button.pri { background: var(--o); border-color: var(--o); color: #111; }
+[contenteditable="true"] { outline-color: var(--o) !important; }
+body.editing .slide.active [data-drag] { outline-color: rgba(249,129,46,.55); }
+body.editing .slide.active .ed-hover { outline-color: rgba(249,129,46,.8); }
