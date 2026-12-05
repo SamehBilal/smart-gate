@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "deck",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["C:/Users/sameh/AppData/Local/Temp/claude/s/105185040691/scratchpad/serve.js", "C:/Users/sameh/OneDrive/Documents/GitHub/smart-gate", "5173"],
+      "port": 5173
+    }
+  ]
+}
