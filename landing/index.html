@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartGate — One platform for the whole hotel</title>
+<meta name="description" content="PMS, CRM, ERP and AI revenue management in one system. Arabic and English, ready for ZATCA, Shomoos and NTMP.">
+<link rel="stylesheet" href="landing.css">
+<script src="ar.js"></script>
+<script src="../js/i18n.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-bed" viewBox="0 0 24 24"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M2 16h20"/><path d="M6 10V7h5v3"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 6 4.8"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></symbol>
+<symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+<symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><path d="M10 10h4v4h-4z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.1A8 8 0 1 1 21 12z"/></symbol>
+<symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 3.5a5 5 0 0 0-5.8 6.8L3 16v5h5l5.7-5.7a5 5 0 0 0 6.8-5.8l-3 3-3.5-.5-.5-3.5z"/></symbol>
+<symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+<symbol id="i-food" viewBox="0 0 24 24"><path d="M5 2v8a3 3 0 0 0 6 0V2M8 2v20"/><path d="M19 2c-2 0-3 3-3 7h3v13"/></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V3h13l-2 4 2 4H4"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="5"/><path d="M11.5 11.5L21 2M17 6l3 3M15 8l2 2"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></symbol>
+<symbol id="i-contract" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 15l2 2 4-4"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M1 4h14v12H1zM15 8h4l4 4v4h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2l10 5-10 5L2 7z"/><path d="M2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-wifioff" viewBox="0 0 24 24"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5-2.7M2 9a15 15 0 0 1 4.5-3M16 10.7a10 10 0 0 1 3 2.3M12 20h.01"/></symbol>
+<symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="1"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></symbol>
+<symbol id="i-door" viewBox="0 0 24 24"><path d="M3 22h18M6 22V3h12v19"/><path d="M14 12h.01"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+<symbol id="i-lang" viewBox="0 0 24 24"><path d="M4 5h8M8 3v2M5 11c2.5-1 4-3 5-6M6 7c1 2 3 3.5 5 4"/><path d="M13 21l4-9 4 9M14.5 18h5"/></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24"><path d="M12 14l4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/></symbol>
+<symbol id="i-boss" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 11l2 2 4-4"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></symbol>
+<symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></symbol>
+<symbol id="i-gov" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M2 10l10-7 10 7z"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></symbol>
+<symbol id="i-id" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.5"/><path d="M14 10h5M14 14h4"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .5c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path d="M17 3l4 4L8 20l-5 1 1-5z"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+<symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16" cy="10" r="1.2"/><path d="M12 21a3 3 0 0 1 0-6h2"/></symbol>
+<symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6 2h12M6 22h12M7 2v4l5 6-5 6v4M17 2v4l-5 6 5 6v4"/></symbol>
+<symbol id="i-spa" viewBox="0 0 24 24"><path d="M12 21c-5 0-9-3-9-8 3 0 6 1 9 4 3-3 6-4 9-4 0 5-4 8-9 8z"/><path d="M12 17c-2-3-2-8 0-12 2 4 2 9 0 12z"/></symbol>
+<symbol id="i-mobile" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 5h2"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
+<!-- ================= NAV ================= -->
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top"><span class="mark">SG</span><span class="bname">SmartGate</span></a>
+    <nav class="links"><a href="#features">Features</a><a href="#roles">Roles</a><a href="#rollout">Rollout</a><a href="#faq">FAQ</a></nav>
+    <a class="btn pri sm" href="#demo"><i data-i="cal"></i><span>Book a demo</span></a>
+    <button class="ibtn" id="lang" title="Language"><i data-i="lang"></i><span id="lang-t">عربي</span></button>
+    <button class="ibtn" id="theme" title="Light / dark"><i data-i="sun"></i></button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <h1 class="rv">One platform for the <span class="acc">whole hotel.</span></h1>
+      <p class="lead rv">Front desk, housekeeping, restaurant, accounts and AI pricing in one system, from the guest's first search to the owner's month-end report.</p>
+      <div class="ctas rv">
+        <a class="btn pri" href="#demo"><i data-i="cal"></i><span>Book a demo</span></a>
+        <a class="btn" href="#features"><span>See how it works</span></a>
+      </div>
+      <div class="chips rv"><span>ZATCA ready</span><span>Arabic + English</span><span>Works offline</span><span>AI pricing</span></div>
+    </div>
+
+    <div class="hero-vis" aria-hidden="true">
+      <div class="mock3d">
+        <div class="mock">
+          <div class="mk-head"><b>Front desk</b><div class="days"><span>Tue 18</span><span>Wed 19</span><span class="on">Thursday 20</span><span>Fri 21</span><span>Sat 22</span></div><em>Today</em></div>
+          <div class="occ" id="occ"></div>
+          <div class="ticks"><span>00</span><span>04</span><span>08</span><span>12</span><span>16</span><span>20</span><span>24</span></div>
+          <div class="kpis">
+            <div class="k o"><i data-i="bed"></i><div><small>Occupancy</small><b>71%</b></div></div>
+            <div class="k b"><i data-i="tag"></i><div><small>Average rate</small><b>232 SAR</b></div></div>
+            <div class="k g"><i data-i="door"></i><div><small>Arrivals</small><b>18</b></div></div>
+            <div class="k r"><i data-i="wrench"></i><div><small>Repairs late</small><b>3</b></div></div>
+          </div>
+          <div class="rows">
+            <div class="row"><span class="rm">1204</span><div><b>Family stay</b><small>Direct · 3 nights</small></div><span class="st g">Checked in</span><time>14:05</time></div>
+            <div class="row"><span class="rm">0811</span><div><b>Corporate block</b><small>Partner portal · 4 rooms</small></div><span class="st b">Arriving</span><time>15:30</time></div>
+            <div class="row"><span class="rm">0507</span><div><b>Weekend guest</b><small>Booking.com · 2 nights</small></div><span class="st o">Room cleaning</span><time>16:00</time></div>
+            <div class="row"><span class="rm">0316</span><div><b>Returning guest</b><small>WhatsApp · VIP</small></div><span class="st p">VIP prep</span><time>18:45</time></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONNECTS ================= -->
+<section class="strip">
+  <div class="wrap strip-in">
+    <div class="strip-t">Connects with</div>
+    <div class="strip-c">
+      <span><i data-i="receipt"></i>ZATCA</span><span><i data-i="id"></i>Shomoos</span><span><i data-i="gov"></i>NTMP</span><span><i data-i="users"></i>Mudad</span>
+      <span><i data-i="globe"></i>Booking.com</span><span><i data-i="card"></i>mada</span><span><i data-i="card"></i>Apple Pay</span><span><i data-i="chat"></i>WhatsApp</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BENTO 3 ================= -->
+<section class="sec" id="features">
+  <div class="wrap">
+    <h2 class="sec-t rv">Hotel software that runs the hotel, <span class="acc">not your staff.</span></h2>
+    <div class="b3">
+      <div class="cell rv">
+        <h3>Front desk in one view</h3>
+        <p>Arrivals, room status, folios and payments on one screen. Scan an ID and the guest is checked in and reported.</p>
+        <div class="vis rack" id="rack"></div>
+        <div class="legend"><span class="lg o">Occupied</span><span class="lg b">Arriving</span><span class="lg g">Clean</span><span class="lg r">Out of order</span></div>
+      </div>
+      <div class="cell rv">
+        <h3>Housekeeping on the phone</h3>
+        <p>Every room attendant sees their rooms by priority. One tap marks a room clean, and the front desk knows at once.</p>
+        <div class="vis phone">
+          <div class="ph-in">
+            <div class="ph-h">My rooms <em>6</em></div>
+            <div class="ph-r"><b>1204</b><span class="st r">Dirty</span></div>
+            <div class="ph-r"><b>1206</b><span class="st o">Cleaning</span></div>
+            <div class="ph-r"><b>1210</b><span class="st g">Clean</span></div>
+            <div class="ph-r"><b>1211</b><span class="st b">Inspected</span></div>
+            <div class="ph-r"><b>1215</b><span class="st r">Dirty</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="cell rv">
+        <h3>AI prices every morning</h3>
+        <p>A suggested rate for every room type and night, built from pace, competitors and events. Your revenue manager approves it in one click.</p>
+        <div class="vis rates" id="rates"></div>
+        <div class="legend"><span class="lg m">Current</span><span class="lg o">AI suggests</span><span class="apr"><i data-i="check"></i>Approve all</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GRID 2 ================= -->
+<section class="sec">
+  <div class="wrap">
+    <h2 class="sec-t rv">Everything your hotel runs on, <span class="acc">in one place.</span></h2>
+    <div class="g2">
+      <div class="cell rv">
+        <h3>Kitchen display</h3>
+        <p>Orders go from the waiter's tablet or the guest's QR menu straight to the right station. Recipes deduct stock as dishes are served.</p>
+        <div class="vis kds">
+          <div class="tk hot"><b>Grill</b><span>Table 4 · 2 mixed grill</span><span>Room 1204 · burger</span><em>06:12</em></div>
+          <div class="tk"><b>Cold</b><span>Table 7 · 3 salads</span><span>Table 2 · hummus</span><em>02:40</em></div>
+          <div class="tk"><b>Pastry</b><span>Room 0811 · kunafa</span><em>01:05</em></div>
+        </div>
+      </div>
+      <div class="cell rv">
+        <h3>The owner's 2-minute morning</h3>
+        <p>At 07:00 the owner gets yesterday's results on WhatsApp: occupancy, average rate and anything that needs attention.</p>
+        <div class="vis wa">
+          <div class="wa-h"><i data-i="chat"></i>SmartGate · Daily flash</div>
+          <div class="bub"><b>Good morning ☀</b><span>Occupancy 71%</span><span>Average rate 232 · RevPAR 165</span><span>Revenue +8% vs last week</span><span class="warn">3 repairs late · 1 complaint</span><time>07:00</time></div>
+        </div>
+      </div>
+      <div class="cell rv">
+        <h3>One guest journey</h3>
+        <p>Booking, pre-arrival message, check-in, room charges, invoice and review all land on the same guest profile.</p>
+        <div class="vis journey" id="gj"></div>
+      </div>
+      <div class="cell rv">
+        <h3>e-Invoicing built in</h3>
+        <p>Every folio and restaurant bill becomes a ZATCA invoice. Rejections come back to a queue with the reason, ready to fix.</p>
+        <div class="vis zq">
+          <div class="zr"><span><i data-i="receipt"></i>INV-24518 · Room 1204</span><em class="st g">Cleared</em></div>
+          <div class="zr"><span><i data-i="receipt"></i>INV-24519 · Restaurant</span><em class="st g">Reported</em></div>
+          <div class="zr"><span><i data-i="receipt"></i>INV-24520 · Corporate</span><em class="st r">Rejected → fix</em></div>
+          <div class="zr"><span><i data-i="receipt"></i>INV-24521 · Room 0811</span><em class="st b">Sending</em></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="g3">
+      <div class="rv"><i data-i="moon"></i><h4>Night audit</h4><p>Room charges, VAT and cashier shifts close automatically, with a list of exceptions to check.</p></div>
+      <div class="rv"><i data-i="globe"></i><h4>Channel manager</h4><p>Rates and availability update on every booking site at once. No more double bookings.</p></div>
+      <div class="rv"><i data-i="building"></i><h4>Partner portal</h4><p>Companies and tour operators send rooming lists, sign contracts and download invoices themselves.</p></div>
+      <div class="rv"><i data-i="truck"></i><h4>Purchasing & stores</h4><p>From kitchen request to purchase order, delivery and supplier payment, with three-way matching.</p></div>
+      <div class="rv"><i data-i="users"></i><h4>Payroll & Mudad</h4><p>Rosters, clock-in on the phone, overtime and the Mudad file, with your Saudisation rate in view.</p></div>
+      <div class="rv"><i data-i="star"></i><h4>Reputation</h4><p>Reviews are read, tagged and turned into repair tickets, staff recognition and reply drafts.</p></div>
+      <div class="rv"><i data-i="wifioff"></i><h4>Works offline</h4><p>Staff apps keep working when the Wi-Fi drops and sync when it comes back.</p></div>
+      <div class="rv"><i data-i="lock"></i><h4>Data in the Kingdom</h4><p>Guest records are encrypted and stored in Saudi Arabia. Every change is logged.</p></div>
+      <div class="rv"><i data-i="lang"></i><h4>Arabic & English</h4><p>Every screen, invoice and message in both languages. Each user picks their own.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ROLES ================= -->
+<section class="sec" id="roles">
+  <div class="wrap">
+    <h2 class="sec-t rv">Built for everyone <span class="acc">in the building.</span></h2>
+    <p class="sec-s rv">Pick a role to see their day in SmartGate: each step, the system behind it and the screens they use.</p>
+    <div class="rtabs rv" id="rtabs"></div>
+    <div class="rpanel rv" id="rpanel"></div>
+  </div>
+</section>
+
+<!-- ================= COMPARE ================= -->
+<section class="sec">
+  <div class="wrap cmp">
+    <div class="cmp-copy rv">
+      <h2>One database, <span class="acc">not five systems.</span></h2>
+      <p>Most hotels run a PMS, a POS, an accounting package, payroll spreadsheets and a pile of WhatsApp groups. SmartGate replaces them with one system, so every number already agrees.</p>
+      <div class="cmp-pts"><span><i data-i="db"></i>One source of truth</span><span><i data-i="shield"></i>Saudi compliance built in</span></div>
+    </div>
+    <div class="tbl rv">
+      <div class="th"></div><div class="th us">SmartGate</div><div class="th">Separate systems</div><div class="th">Spreadsheets</div>
+      <div class="tl">One shared database</div><div class="us"><i class="y"></i></div><div><i class="n"></i></div><div><i class="n"></i></div>
+      <div class="tl">ZATCA, Shomoos, NTMP</div><div class="us"><i class="y"></i></div><div><i class="y"></i></div><div><i class="n"></i></div>
+      <div class="tl">AI pricing every day</div><div class="us"><i class="y"></i></div><div><i class="m"></i></div><div><i class="n"></i></div>
+      <div class="tl">Staff apps that work offline</div><div class="us"><i class="y"></i></div><div><i class="m"></i></div><div><i class="n"></i></div>
+      <div class="tl">Arabic & English on every screen</div><div class="us"><i class="y"></i></div><div><i class="m"></i></div><div><i class="y"></i></div>
+      <div class="tl">Owner dashboard with no exports</div><div class="us"><i class="y"></i></div><div><i class="n"></i></div><div><i class="n"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ROLLOUT ================= -->
+<section class="sec" id="rollout">
+  <div class="wrap">
+    <h2 class="sec-t rv">Live in <span class="acc">12 weeks.</span></h2>
+    <p class="sec-s rv">You see results before you switch anything. Each phase ends at a gate where you decide whether to go on.</p>
+    <div class="road">
+      <div class="ph rv" style="--c:var(--acc)"><em>Weeks 1 – 5</em><h4>Start with value</h4><p>AI pricing runs on your current system. Housekeeping and maintenance move to phones.</p><span class="gate"><i data-i="flag"></i>Gate 1 · results</span></div>
+      <div class="ph rv" style="--c:var(--blue)"><em>Weeks 6 – 9</em><h4>Switch the core</h4><p>Front desk, folios, night audit, booking site and channel manager go live on one night.</p><span class="gate"><i data-i="flag"></i>Gate 2 · go / no-go</span></div>
+      <div class="ph rv" style="--c:var(--violet)"><em>Weeks 9 – 12</em><h4>Complete the hotel</h4><p>Restaurant and kitchen, partner portal, accounts, purchasing, payroll and dashboards.</p><span class="gate"><i data-i="flag"></i>Gate 3 · hand-over</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="sec" id="faq">
+  <div class="wrap narrow">
+    <h2 class="sec-t rv">Frequently asked questions</h2>
+    <div class="faq">
+      <details class="rv"><summary>Do we have to replace our current PMS on day one?</summary><p>No. AI pricing starts on your existing system in the first weeks. You switch the front office only when you are ready, at a gate you approve.</p></details>
+      <details class="rv"><summary>Is it ready for Saudi regulations?</summary><p>Yes. ZATCA e-invoicing, Shomoos guest reporting, NTMP occupancy reporting and Mudad payroll files are part of the platform.</p></details>
+      <details class="rv"><summary>Where is our data stored?</summary><p>Inside Saudi Arabia. Guest records are encrypted, and every change is logged with who made it.</p></details>
+      <details class="rv"><summary>Does it work in Arabic?</summary><p>Every screen, invoice and guest message is available in Arabic and English. Each user chooses their language.</p></details>
+      <details class="rv"><summary>What happens when the internet drops?</summary><p>Staff phone apps keep working offline and sync automatically when the connection returns.</p></details>
+      <details class="rv"><summary>Can we run more than one property?</summary><p>Yes. Start with one hotel and add more properties to the same platform, with group-level reports.</p></details>
+      <details class="rv"><summary>How is it priced?</summary><p>By property, based on room count and the modules you use. Book a demo and we will send a quote for your hotel.</p></details>
+      <details class="rv"><summary>How long does it take to go live?</summary><p>A typical rollout takes 12 weeks in three phases, with training on the floor throughout.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta" id="demo">
+  <div class="wrap cta-in">
+    <h2 class="rv">See it running <span class="acc">on your hotel.</span><br>In one 30-minute call.</h2>
+    <p class="rv">We walk through your hotel's day, role by role, and show the screens your team would use.</p>
+    <div class="ctas rv"><a class="btn pri" id="demo-btn" href="mailto:"><i data-i="cal"></i><span>Book a demo</span></a><a class="btn" href="#roles"><span>Explore the roles</span></a></div>
+    <div class="chips rv"><span>ZATCA ready</span><span>Arabic + English</span><span>Works offline</span><span>AI pricing</span></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="#top"><span class="mark">SG</span><span class="bname">SmartGate</span></a>
+    <span>One platform for the whole hotel.</span>
+    <span class="cy">© <span id="yr">2026</span> SmartGate</span>
+  </div>
+</footer>
+
+<script src="../js/journeys.js"></script>
+<script src="landing.js"></script>
+</body>
+</html>

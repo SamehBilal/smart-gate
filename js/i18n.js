@@ -243,6 +243,8 @@
     "Intro": "مقدمة", "Cast": "المستخدمون", "Blueprint": "المخطط", "Journeys": "الرحلات", "Data flow": "تدفق البيانات", "Closing": "الختام", "Plan": "الخطة", "Agree": "الاتفاق",
   };
 
+  Object.assign(AR, window.AR_EXTRA || {}); // pages can add their own strings (landing/ar.js)
+
   const T = (s) => {
     if (LANG !== "ar" || s == null) return s;
     const k = String(s).trim();
