@@ -38,7 +38,7 @@ window.CORALYA = {
   ],
 
   AGREE: [
-    ["users", "These 14 roles are everyone who uses the system"],
+    ["users", "These 22 roles are everyone who uses the system"],
     ["refresh", "Each journey matches how we really work"],
     ["grid", "Phase-1 screens are where we start"],
     ["flag", "Go-live order: revenue & housekeeping → front desk → outlets & office"],
@@ -98,6 +98,33 @@ window.CORALYA = {
         { id: "desk-shift", n: "Cashier shift", d: "desk", p: 2, e: ["Cash count", "Card totals", "Hand-over"] },
       ] },
 
+    { id: "fom", name: "Front office manager", tag: "approves, overrides, fixes.", group: 1, icon: "gauge", dev: "Desk + phone", p: 2,
+      bp: { 2: "Handles VIPs & groups" },
+      steps: [["Shift briefing", "users", "pms", "fo-board"], ["Approve rate override", "check", "pms", "fo-approve"], ["Cancel · no-show fee", "x", "pms", "fo-approve"],
+              ["Group split & moves", "swap", "pms", "desk-rack"], ["Check cashier shifts", "calc", "erp", "desk-shift"], ["Hand over to night", "moon", "pms", "fo-board"]],
+      screens: [
+        { id: "fo-board", n: "Shift board", d: "desk", p: 2, e: ["Arrivals vs rooms ready", "Overbooking risk", "VIPs & groups"] },
+        { id: "fo-approve", n: "Desk approvals", d: "phone", p: 2, e: ["Rate below limit", "Waive cancellation fee", "Refunds"] },
+      ] },
+
+    { id: "night", name: "Night auditor", tag: "close the day, open the next.", group: 1, icon: "moon", dev: "Desk · web app", p: 2,
+      bp: { 3: "Night audit" },
+      steps: [["In-house & no-shows", "users", "pms", "off-audit"], ["Post room & tax", "receipt", "erp", "off-audit"], ["Balance folios & shifts", "calc", "erp", "off-audit"],
+              ["ZATCA check", "receipt", "gov", "off-zatca"], ["Roll business date", "lock", "erp", "off-audit"], ["Morning reports", "bars", "erp", "na-reports"]],
+      screens: [
+        { id: "off-audit", n: "Night audit", d: "desk", p: 2, e: ["Exceptions", "Shift totals", "Lock the day"] },
+        { id: "na-reports", n: "Night reports", d: "desk", p: 2, e: ["Manager's report", "Arrivals pack", "Offline backup pack"] },
+      ] },
+
+    { id: "gr", name: "Guest relations & bell desk", tag: "know them, fix it fast.", group: 1, icon: "heart", dev: "Tablet + phone", p: 2,
+      bp: { 1: "Preps VIP welcome", 3: "Solves complaint" },
+      steps: [["VIP & returning list", "star", "crm", "gr-list"], ["Pre-arrival requests", "chat", "crm", "wa-pre"], ["Welcome & luggage", "door", "pms", "gr-list"],
+              ["Complaint → task", "bell", "crm", "gr-case"], ["Follow until fixed", "refresh", "crm", "gr-case"], ["Courtesy call", "heart", "crm", "gr-case"]],
+      screens: [
+        { id: "gr-list", n: "VIP & arrivals", d: "tablet", p: 2, e: ["Returning guests", "Preferences", "Luggage & escort"] },
+        { id: "gr-case", n: "Guest cases", d: "phone", p: 3, e: ["Open complaints", "Owner & deadline", "Guest told when done"] },
+      ] },
+
     { id: "waiter", name: "Waiter & outlet cashier", tag: "every sale in the right place.", group: 1, icon: "qr", dev: "Tablet POS", p: 3,
       bp: { 3: "Serves · charges room" },
       steps: [["Open table", "grid", "pms", "pos-tables"], ["Take order", "food", "pms", "pos-order"], ["Send to kitchen", "send", "pms", "kds"],
@@ -106,6 +133,16 @@ window.CORALYA = {
         { id: "pos-tables", n: "Tables", d: "tablet", p: 3, e: ["Floor plan", "Open checks", "QR orders"] },
         { id: "pos-order", n: "Order", d: "tablet", p: 3, e: ["Menu", "Modifiers", "Course"] },
         { id: "pos-pay", n: "Payment", d: "tablet", p: 3, e: ["Room still in house?", "Card / cash", "ZATCA QR"] },
+      ] },
+
+    { id: "outlet", name: "Outlet manager", tag: "menus, voids, end of day.", group: 1, icon: "card", dev: "Tablet + desk", p: 3,
+      bp: {},
+      steps: [["Menu & prices", "book", "pms", "pos-menu"], ["Breakfast check", "users", "pms", "pos-meal"], ["Approve void / discount", "check", "pms", "pos-approve"],
+              ["Cashier close", "calc", "erp", "pos-approve"], ["End of day", "lock", "erp", "pos-approve"], ["Sales & food cost", "chart", "erp", "pos-menu"]],
+      screens: [
+        { id: "pos-menu", n: "Menu & outlet setup", d: "desk", p: 3, e: ["Items & modifiers", "Prices by outlet", "Sales by item"] },
+        { id: "pos-meal", n: "Breakfast check", d: "tablet", p: 3, e: ["Room number", "Meal plan included?", "Covers count"] },
+        { id: "pos-approve", n: "Voids & day close", d: "tablet", p: 3, e: ["Void / discount approvals", "Cashier totals", "Day close"] },
       ] },
 
     /* ---------------- Back of house ---------------- */
@@ -148,14 +185,33 @@ window.CORALYA = {
         { id: "tab-request", n: "Store request", d: "tablet", p: 3, e: ["Items & qty", "Needed by", "Waste log"] },
       ] },
 
-    { id: "storekeeper", name: "Storekeeper & purchasing", tag: "request to paid.", group: 2, icon: "truck", dev: "Desk + phone", p: 3,
+    { id: "storekeeper", name: "Storekeeper", tag: "in, out, counted.", group: 2, icon: "truck", dev: "Phone + tablet", p: 3,
       bp: {},
-      steps: [["Request arrives", "bell", "erp", "off-pr"], ["Approve PO", "check", "erp", "off-pr"], ["Receive goods", "truck", "erp", "app-receive"],
-              ["3-way match", "grid", "erp", "off-ap"], ["Issue to kitchen", "box", "erp", "app-receive"], ["Stock count", "calc", "erp", "app-count"]],
+      steps: [["Expected deliveries", "cal", "erp", "app-receive"], ["Receive vs PO", "truck", "erp", "app-receive"], ["Short / damaged", "alert", "erp", "app-receive"],
+              ["Issue to departments", "box", "erp", "st-issue"], ["Store to store transfer", "swap", "erp", "st-issue"], ["Stock count", "calc", "erp", "app-count"]],
+      screens: [
+        { id: "app-receive", n: "Goods receipt", d: "phone", p: 3, e: ["Scan PO", "Photo of delivery", "Short / damaged"] },
+        { id: "st-issue", n: "Issues & transfers", d: "tablet", p: 3, e: ["Requests to fill", "Store → store", "Signed by receiver"] },
+        { id: "app-count", n: "Stock count", d: "phone", p: 3, e: ["Count by store", "Variance"] },
+      ] },
+
+    { id: "purchasing", name: "Purchasing & cost control", tag: "best price, no leaks.", group: 2, icon: "cart", dev: "Desk · web app", p: 3,
+      bp: {},
+      steps: [["Approved request", "bell", "erp", "off-pr"], ["Compare quotes", "calc", "erp", "pc-quotes"], ["PO through approval levels", "check", "erp", "off-pr"],
+              ["3-way match", "grid", "erp", "off-ap"], ["Recipe & room cost", "chart", "erp", "pc-cost"], ["Month-end stock value", "coins", "erp", "pc-cost"]],
       screens: [
         { id: "off-pr", n: "Requests & POs", d: "desk", p: 3, e: ["Requests", "PO approval", "Suppliers"] },
-        { id: "app-receive", n: "Goods receipt", d: "phone", p: 3, e: ["Scan PO", "Photo of delivery", "Short / damaged"] },
-        { id: "app-count", n: "Stock count", d: "phone", p: 3, e: ["Count by store", "Variance"] },
+        { id: "pc-quotes", n: "Quote comparison", d: "desk", p: 3, e: ["Suppliers side by side", "Best price", "Choose & justify"] },
+        { id: "pc-cost", n: "Cost control", d: "desk", p: 3, e: ["Food cost %", "Cost per occupied room", "Variance by store"] },
+      ] },
+
+    { id: "dept", name: "Department head", tag: "my team, my budget.", group: 2, icon: "target", dev: "Desk + phone", p: 3,
+      bp: {},
+      steps: [["Team today", "users", "erp", "dh-dash"], ["Request supplies", "cart", "erp", "tab-request"], ["Approve requests · level 1", "check", "erp", "dh-approve"],
+              ["Approve store usage", "box", "erp", "dh-approve"], ["Department KPIs", "bars", "erp", "dh-dash"], ["Cost vs budget", "coins", "erp", "dh-dash"]],
+      screens: [
+        { id: "dh-dash", n: "Department view", d: "desk", p: 3, e: ["Staff on shift", "Open tasks", "Cost vs budget"] },
+        { id: "dh-approve", n: "My approvals", d: "phone", p: 3, e: ["Purchase requests", "Store usage", "Transfers"] },
       ] },
 
     /* ---------------- Office ---------------- */
@@ -169,12 +225,20 @@ window.CORALYA = {
         { id: "off-rep", n: "Reputation", d: "desk", p: 1, e: ["Score by area", "Review inbox", "Reply drafts"] },
       ] },
 
-    { id: "accountant", name: "Accountant", tag: "night audit to month end.", group: 3, icon: "coins", dev: "Desk · web app", p: 2,
-      bp: { 3: "Night audit", 4: "B2B invoice cleared" },
-      steps: [["Night audit", "moon", "erp", "off-audit"], ["ZATCA queue", "receipt", "gov", "off-zatca"], ["Company balances", "building", "erp", "off-ar"],
+    { id: "income", name: "Income auditor", tag: "every riyal checked by 10:00.", group: 3, icon: "search", dev: "Desk · web app", p: 2,
+      bp: {},
+      steps: [["Night audit report", "file", "erp", "off-audit"], ["Rates vs contracts", "tag", "erp", "ia-check"], ["POS vs folios", "receipt", "erp", "ia-check"],
+              ["Cards & cash vs bank", "card", "erp", "ia-recon"], ["Corrections", "pencil", "erp", "ia-check"], ["Sign off the day", "check", "erp", "ia-recon"]],
+      screens: [
+        { id: "ia-check", n: "Revenue check", d: "desk", p: 2, e: ["Rate exceptions", "Discounts & voids", "Comps & rebates"] },
+        { id: "ia-recon", n: "Payments match", d: "desk", p: 2, e: ["Gateway settlement", "Terminal batches", "Differences"] },
+      ] },
+
+    { id: "accountant", name: "Accountant", tag: "ledgers to month end.", group: 3, icon: "coins", dev: "Desk · web app", p: 2,
+      bp: { 4: "B2B invoice cleared" },
+      steps: [["ZATCA queue", "receipt", "gov", "off-zatca"], ["Company balances", "building", "erp", "off-ar"], ["Statements & collection", "send", "erp", "off-ar"],
               ["Pay suppliers", "grid", "erp", "off-ap"], ["Close month", "lock", "erp", "off-gl"], ["Report", "bars", "erp", "off-gl"]],
       screens: [
-        { id: "off-audit", n: "Night audit", d: "desk", p: 2, e: ["Exceptions", "Shift totals", "Lock the day"] },
         { id: "off-zatca", n: "e-Invoice queue", d: "desk", p: 2, e: ["Cleared · reported", "Rejected → fix"] },
         { id: "off-ar", n: "City ledger", d: "desk", p: 2, e: ["Company balances", "Statements", "Ageing"] },
         { id: "off-ap", n: "Payables", d: "desk", p: 3, e: ["PO · receipt · invoice", "Payment run"] },
@@ -189,6 +253,16 @@ window.CORALYA = {
         { id: "off-roster", n: "Roster", d: "desk", p: 3, e: ["Week grid", "By department", "Cover gaps"] },
         { id: "app-clock", n: "Clock in / out", d: "phone", p: 3, e: ["Clock in", "My shifts", "Leave request"] },
         { id: "off-payroll", n: "Payroll prep", d: "desk", p: 3, e: ["Hours & overtime", "Mudad export", "Saudisation %"] },
+      ] },
+
+    { id: "admin", name: "System administrator", tag: "right people, right access.", group: 3, icon: "shield", dev: "Desk · web app", p: 1,
+      bp: {},
+      steps: [["Add a user", "plus", "pms", "ad-users"], ["Give roles", "users", "pms", "ad-users"], ["Approval limits", "scale", "pms", "ad-limits"],
+              ["Approval chains", "layers", "pms", "ad-limits"], ["Audit trail", "eye", "pms", "ad-audit"], ["Rules & templates", "pencil", "pms", "ad-audit"]],
+      screens: [
+        { id: "ad-users", n: "Users & roles", d: "desk", p: 1, e: ["Roles by job", "Extra permissions", "2-step sign-in"] },
+        { id: "ad-limits", n: "Approval setup", d: "desk", p: 1, e: ["Request · PO · receiving · transfer · usage", "Up to 4 levels", "Limits by amount"] },
+        { id: "ad-audit", n: "Audit trail", d: "desk", p: 2, e: ["Who changed what", "Money · rates · access", "Cannot be edited"] },
       ] },
 
     { id: "gm", name: "Owner & GM", tag: "2 minutes a day.", group: 3, icon: "boss", dev: "Phone + desk", p: 1,

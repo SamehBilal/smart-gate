@@ -233,3 +233,12 @@
 .phn b { font-size: 40px; }
 .ptl { counter-reset: gate; }
 .ptl > div:not(:last-child)::after { counter-increment: gate; content: "◆ Gate " counter(gate); margin-left: auto; color: var(--pc); font-size: 12px; font-weight: 800; letter-spacing: .06em; }
+
+/* fit: 22 roles, ~66 screens — nine columns, narrower device labels */
+.iv { grid-template-columns: 160px 1fr; gap: 12px; }
+.ivh { padding: 8px 11px; }
+.ivh b { font-size: 14px; }
+.ivc { grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 5px; }
+.ich { padding: 4px 8px; }
+.ich b { font-size: 12px; }
+.ich small { font-size: 10.5px; }
